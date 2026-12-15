@@ -148,29 +148,20 @@
     list-style: none;
   }
 
-  /* Lane colours: the line/dot colour and an AA-safe text colour for each. */
   .main {
-    --lane: var(--blue);
-    --lane-ink: var(--blue-ink);
+    --lane: var(--action);
   }
 
   .oss {
-    --lane: var(--purple);
-    --lane-ink: var(--purple-ink);
+    --lane: var(--ink-3);
   }
 
   .indie {
-    --lane: var(--orange);
-    --lane-ink: var(--orange-ink);
+    --lane: var(--control-edge);
   }
 
   .contract {
-    --lane: var(--cyan);
-    --lane-ink: oklch(0.5 0.15 200);
-  }
-
-  :global([data-theme='dark']) .contract {
-    --lane-ink: oklch(0.78 0.13 200);
+    --lane: var(--on-control);
   }
 
   .entry {
@@ -193,7 +184,7 @@
 
   .main-line {
     left: 10px;
-    background: var(--blue);
+    background: var(--action);
   }
 
   .side-line {
@@ -234,7 +225,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--control-base);
     border: 3px solid var(--lane);
   }
 
@@ -251,7 +242,7 @@
     margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--lane-ink);
+    color: var(--on-control);
   }
 
   h3 {
@@ -274,7 +265,7 @@
     padding: 2px 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--lane-ink);
+    color: var(--on-control);
   }
 
   .toggle:hover {

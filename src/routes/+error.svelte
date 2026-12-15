@@ -83,7 +83,7 @@
     height: 0.95em;
     margin-left: 0.08em;
     vertical-align: -0.1em;
-    background: var(--orange);
+    background: var(--action);
     animation: blink 1s step-end infinite;
   }
 

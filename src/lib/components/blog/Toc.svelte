@@ -147,7 +147,7 @@
     display: block;
     width: 100%;
     padding: 6px 10px;
-    border-left: 2px solid var(--border);
+    border-left: 2px solid var(--divider);
     border-radius: 8px;
     color: var(--ink-3);
     font: inherit;
@@ -173,8 +173,8 @@
   /* Until hydration the active item marks itself; then the sliding marker
      takes over. */
   .list:not(:has(.marker)) .item[aria-current='location'] {
-    border-left-color: var(--green);
-    background: var(--control-base);
+    border-left-color: var(--action);
+    background: var(--control);
   }
 
   .marker {
@@ -183,9 +183,9 @@
     left: 0;
     top: 0;
     width: 100%;
-    border-left: 2px solid var(--green);
+    border-left: 2px solid var(--action);
     border-radius: 8px;
-    background: var(--control-base);
+    background: var(--control);
     pointer-events: none;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
   }
@@ -201,13 +201,13 @@
   }
 
   .list:not(:has(.marker)) .item[aria-current='location'] {
-    border-left-color: var(--green);
+    border-left-color: var(--action);
   }
 
   .pill {
     border-radius: 14px;
-    border: 1px solid var(--border-strong);
-    background: var(--control-base);
+    border: 1px solid var(--control-edge);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 13px;
   }
@@ -257,7 +257,7 @@
   }
 
   .pill-list .item[aria-current='location'] {
-    border-left-color: var(--green);
-    background: var(--surface-muted);
+    border-left-color: var(--action);
+    background: var(--control);
   }
 </style>

@@ -193,7 +193,7 @@
     height: 48px;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: var(--control);
+    background: var(--glass);
     -webkit-backdrop-filter: blur(12px) saturate(1.4);
     backdrop-filter: blur(12px) saturate(1.4);
     color: var(--ink);

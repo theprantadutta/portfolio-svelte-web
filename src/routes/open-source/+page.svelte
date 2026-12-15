@@ -148,7 +148,7 @@
   }
 
   .totals .added {
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .totals .removed {
@@ -225,7 +225,7 @@
   .section-count {
     padding: 1px 8px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-edge);
     font-size: 11px;
     color: var(--ink-2);
   }

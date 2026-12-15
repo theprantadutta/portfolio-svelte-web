@@ -102,7 +102,7 @@
     border-radius: 999px;
     border: 1px solid var(--control-edge);
     background: var(--control);
-    color: var(--ink);
+    color: var(--on-control);
     white-space: nowrap;
     transition:
       color var(--dur-3) var(--ease-in-out),
@@ -122,7 +122,8 @@
   }
 
   .filter:hover:not([aria-pressed='true']) {
-    border-color: var(--action);
+    border-color: var(--on-control);
+    background: var(--control-hover);
   }
 
   .count {

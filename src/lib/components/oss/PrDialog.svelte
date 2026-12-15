@@ -63,7 +63,8 @@
     <div class="sheet">
       <header class="head">
         <span class="repo"><span class="owner">{owner}/</span>{name}</span>
-        <span class="merged"><span aria-hidden="true">⇄</span> merged</span>
+        <span class="merge-badge"><span aria-hidden="true">⇄</span> merged</span
+        >
         <button type="button" class="close" onclick={close} aria-label="Close">
           <X size={18} strokeWidth={1.75} />
         </button>
@@ -173,7 +174,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 22px;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--bg) 94%, var(--action));
     box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.5);
   }
 
@@ -200,21 +201,6 @@
     color: var(--ink-3);
   }
 
-  .merged {
-    flex: none;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--purple);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  :global([data-theme='dark']) .merged {
-    color: #15171c;
-  }
-
   .close {
     display: grid;
     flex: none;
@@ -230,7 +216,7 @@
   }
 
   .close:hover {
-    background: var(--surface-muted);
+    background: var(--control);
     color: var(--ink);
   }
 
@@ -295,7 +281,7 @@
   }
 
   .blocks .none {
-    background: var(--chip);
+    background: var(--divider);
   }
 
   .lines {
@@ -333,7 +319,7 @@
   }
 
   .facts a {
-    color: var(--blue-ink);
+    color: var(--on-control);
   }
 
   .facts a:hover {

@@ -40,7 +40,6 @@
   title={repo.merged === 1
     ? `The merged pull request in ${repo.repo}`
     : `All ${repo.merged} merged pull requests in ${repo.repo}`}
-  style:--spot="var(--purple)"
   use:spotlight
 >
   <span class="head">
@@ -94,8 +93,8 @@
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-muted);
+    border: 1px solid var(--divider);
+    background: var(--control);
   }
 
   .slug {
@@ -140,7 +139,7 @@
   }
 
   .merged {
-    color: var(--purple-ink);
+    color: var(--on-control);
     font-weight: 600;
   }
 

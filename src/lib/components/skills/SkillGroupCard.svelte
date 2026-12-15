@@ -1,14 +1,11 @@
 <script lang="ts">
-  import type { SkillTone } from '#lib/data/skills.js'
-
   interface Props {
     name: string
     branch: string
-    tone: SkillTone
     skills: { name: string; daily: boolean; projects: number | null }[]
   }
 
-  let { name, branch, tone, skills }: Props = $props()
+  let { name, branch, skills }: Props = $props()
 
   const describe = (skill: Props['skills'][number]) =>
     [
@@ -23,7 +20,7 @@
 
 <section class="card group" aria-label="{name} skills">
   <div class="head">
-    <h2><span class="dot" style:--c="var(--{tone})"></span>{name}</h2>
+    <h2><span class="dot" style:--c="var(--action)"></span>{name}</h2>
     <span class="branch">branch: {branch}</span>
   </div>
   <ul class="chips">
@@ -83,7 +80,8 @@
     position: relative;
     padding: 6px 11px;
     border-radius: 8px;
-    background: var(--chip);
+    border: 1px solid var(--divider);
+    background: var(--control);
     color: var(--ink-body);
     font-size: 14px;
     line-height: 1.4;
@@ -92,6 +90,7 @@
   }
 
   .skill.daily {
+    border-color: var(--control-edge);
     background: var(--control-base);
     color: var(--on-control);
     font-weight: 600;

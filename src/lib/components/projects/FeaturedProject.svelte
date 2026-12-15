@@ -157,7 +157,7 @@
   }
 
   .metric {
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .year {

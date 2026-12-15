@@ -90,7 +90,7 @@
     margin: 0;
     padding: 10px 12px;
     border-radius: 10px;
-    background: var(--chip);
+    background: var(--control);
     color: var(--ink);
     overflow-wrap: anywhere;
   }

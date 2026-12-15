@@ -1,18 +1,16 @@
 /**
  * The skill groups on /skills, each drawn as a git branch.
  *
- * `daily` is the dark chip ("daily driver"); everything else is
+ * `daily` uses a bold label ("daily driver"); everything else is
  * "comfortable". `tags` lists the CMS project tags that count as using the
  * skill, so the hover tooltip ("18 projects") is computed from the projects
  * actually on the site instead of being typed in. A skill with no tags (or
  * a platform skill) simply shows its level.
  *
- * Group order and colours follow the design. The Web group is not in the
+ * Group order follows the design. The Web group is not in the
  * design: it holds the TypeScript frameworks from the CV that the four
  * design groups had no place for. Confirm (see TODO_CONTENT.md).
  */
-
-export type SkillTone = 'blue' | 'purple' | 'cyan' | 'green' | 'orange'
 
 export interface Skill {
   name: string
@@ -25,7 +23,6 @@ export interface Skill {
 export interface SkillGroup {
   name: string
   branch: string
-  tone: SkillTone
   skills: Skill[]
 }
 
@@ -33,7 +30,6 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Mobile',
     branch: 'mobile',
-    tone: 'blue',
     skills: [
       { name: 'Flutter', daily: true, tags: ['Flutter'] },
       { name: 'Dart', daily: true, tags: ['Dart', 'Flutter'] },
@@ -46,7 +42,6 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Backend',
     branch: 'backend',
-    tone: 'purple',
     skills: [
       {
         name: 'ASP.NET Core',
@@ -64,7 +59,6 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Web',
     branch: 'web',
-    tone: 'cyan',
     skills: [
       { name: 'TypeScript', daily: true, tags: ['TypeScript', 'Next.js'] },
       { name: 'Angular', daily: false, tags: ['Angular'] },
@@ -76,7 +70,6 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Infra',
     branch: 'devops',
-    tone: 'green',
     skills: [
       { name: 'Docker', daily: true },
       { name: 'Traefik', daily: false },
@@ -88,7 +81,6 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'AI',
     branch: 'ai',
-    tone: 'orange',
     skills: [
       {
         name: 'LLM integrations',

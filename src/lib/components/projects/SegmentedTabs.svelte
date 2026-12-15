@@ -134,7 +134,8 @@
   }
 
   button:hover:not([aria-selected='true']) {
-    color: var(--ink);
+    color: var(--on-control);
+    background: var(--control-hover);
   }
 
   @media (max-width: 767px) {

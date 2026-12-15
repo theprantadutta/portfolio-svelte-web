@@ -5,7 +5,6 @@
   import RepoCard from '#components/oss/RepoCard.svelte'
   import CountUp from '#components/ui/CountUp.svelte'
   import PageHeader from '#components/ui/PageHeader.svelte'
-  import { ambient } from '#lib/motion/ambient.js'
   import { SITE_URL } from '#lib/site.js'
   import type { PageData } from './$types'
 
@@ -78,7 +77,6 @@
     style:--d="300ms"
     aria-labelledby="featured-title"
   >
-    <div class="banner-glow ambient" use:ambient aria-hidden="true"></div>
     <div class="banner-text">
       <p class="banner-eyebrow">FEATURED CONTRIBUTION · flutter/flutter</p>
       <h2 id="featured-title">
@@ -162,7 +160,6 @@
     color: var(--ink-3);
   }
 
-  /* The featured banner follows the theme: a raised card with a purple glow. */
   .banner {
     position: relative;
     display: grid;
@@ -170,32 +167,7 @@
     align-items: center;
     gap: 24px;
     padding: 26px 30px;
-    border-radius: 20px;
-    overflow: hidden;
-
     color: var(--ink);
-  }
-
-  .banner-glow {
-    position: absolute;
-    width: 500px;
-    height: 300px;
-    right: -100px;
-    top: -100px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, var(--glow-purple), transparent 65%);
-    animation: drift2 12s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  /* The theme's dark glow is tuned for whole pages; a card this size needs
-     the stronger one it had before. */
-  :global([data-theme='dark']) .banner-glow {
-    background: radial-gradient(
-      ellipse,
-      oklch(0.62 0.15 300 / 0.6),
-      transparent 65%
-    );
   }
 
   .banner-text {

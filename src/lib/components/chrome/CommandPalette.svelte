@@ -391,9 +391,7 @@
     border-radius: 18px;
     border: 1px solid var(--border);
     background: var(--surface);
-    box-shadow:
-      var(--shadow-card-lift),
-      0 40px 80px -40px rgb(0 0 0 / 0.35);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.35);
     overflow: hidden;
     transform-origin: 50% 0;
   }

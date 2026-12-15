@@ -307,7 +307,7 @@
     right: 0;
     bottom: -2px;
     height: 2px;
-    background: var(--orange);
+    background: var(--action);
     opacity: 0;
     transition: opacity var(--dur-2) linear;
   }
@@ -330,7 +330,7 @@
     bottom: -2px;
     width: 100px;
     height: 2px;
-    background: var(--orange);
+    background: var(--action);
     transform-origin: left;
     pointer-events: none;
     visibility: hidden;
@@ -350,8 +350,7 @@
     display: inline-flex;
     padding: 8px 14px;
     border-radius: 8px;
-    background: linear-gradient(115deg, var(--action), var(--action-end));
-    box-shadow: inset 0 0 0 1px var(--action-edge);
+    background: var(--action);
     font-weight: 600;
     color: var(--on-action);
     white-space: nowrap;

@@ -7,7 +7,6 @@
   import CvButton from '#components/ui/CvButton.svelte'
   import WordReveal from '#components/ui/WordReveal.svelte'
   import { heroStats, home, profile } from '#lib/data/profile.js'
-  import { ambient } from '#lib/motion/ambient.js'
   import { reveal } from '#lib/motion/reveal.js'
   import { SITE_URL } from '#lib/site.js'
   import type { PageData } from './$types'
@@ -143,7 +142,6 @@
   {/if}
 
   <section class="card closing" aria-labelledby="closing-title" use:reveal>
-    <div class="closing-glow ambient" use:ambient aria-hidden="true"></div>
     <div class="closing-text">
       <p class="closing-command">{home.closing.command}</p>
       <h2 id="closing-title">{home.closing.title}</h2>
@@ -285,7 +283,7 @@
     padding-block: 8px;
     font-family: var(--font-mono);
     font-size: 13px;
-    color: var(--blue-ink);
+    color: var(--action);
   }
 
   .more-link .arrow {
@@ -322,7 +320,6 @@
     flex: 1;
   }
 
-  /* Follows the theme, like the open-source banner: a card with a soft glow. */
   .closing {
     position: relative;
     display: grid;
@@ -332,19 +329,6 @@
     margin-top: 44px;
     padding: 28px 30px;
     overflow: hidden;
-    border-radius: 20px;
-  }
-
-  .closing-glow {
-    position: absolute;
-    top: -110px;
-    right: -100px;
-    width: 500px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, var(--glow-green), transparent 65%);
-    animation: drift2 12s ease-in-out infinite;
-    pointer-events: none;
   }
 
   .closing-text,
@@ -486,13 +470,6 @@
 
     .closing {
       padding: 22px 20px;
-    }
-
-    .closing-glow {
-      top: -120px;
-      right: -130px;
-      width: 340px;
-      height: 240px;
     }
 
     .closing h2 {

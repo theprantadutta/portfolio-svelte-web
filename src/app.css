@@ -73,26 +73,22 @@
   --bg-grid: #ececea;
   --grid-opacity: 0.6;
   --surface: #ffffff;
-  --glass: rgb(255 254 247 / 78%);
-  --glass-edge: rgb(255 255 255 / 90%);
-  --glass-rim: rgb(28 69 55 / 12%);
-  --control-base: #c0e6d3;
-  --control: rgb(192 230 211 / 86%);
-  --control-hover: #a4dbc1;
-  --control-edge: #589b81;
-  --on-control: #154939;
-  --action: #ffab73;
-  --action-end: #ff9164;
-  --action-hover: #ffbd88;
-  --action-edge: #be5d34;
-  --on-action: #492011;
+  --glass: rgb(218 232 226 / 58%);
+  --control-base: #d5e3de;
+  --control: rgb(39 88 78 / 7%);
+  --control-hover: #cadfd8;
+  --control-edge: rgb(27 77 68 / 40%);
+  --on-control: #1c463e;
+  --action: #235e54;
+  --action-hover: #184a42;
+  --on-action: #f0f8f5;
   --surface-muted: #f6f6f2;
   --tile-border: #ecece6;
   --chip: #e1efe5;
   --border: #e4e4df;
   --border-strong: #dcdcd6;
-  --divider: #eeeeea;
-  --row-divider: #f2f2ee;
+  --divider: color-mix(in srgb, var(--ink) 18%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 12%, transparent);
 
   --ink: #15171c;
   --ink-body: #33352f;
@@ -104,8 +100,7 @@
   --on-ink: #ffffff;
   --on-ink-muted: #9a9a94;
 
-  /* Accents share lightness and chroma and differ only in hue. They are the
-     git "lanes": main = blue, open source = purple, writing = orange. */
+  /* Additional hues for data, status and syntax highlighting. */
   --green: oklch(0.62 0.15 150);
   --blue: oklch(0.62 0.15 230);
   --indigo: oklch(0.62 0.15 260);
@@ -123,10 +118,10 @@
   --red-ink: oklch(0.55 0.15 25);
   --status-ink: #3e7a58;
 
-  --glow-green: oklch(0.85 0.1 150 / 0.5);
-  --glow-blue: oklch(0.85 0.1 230 / 0.45);
-  --glow-purple: oklch(0.85 0.1 300 / 0.5);
-  --glow-orange: oklch(0.85 0.1 50 / 0.5);
+  --glow-green: color-mix(in srgb, var(--action) 9%, transparent);
+  --glow-blue: var(--glow-green);
+  --glow-purple: var(--glow-green);
+  --glow-orange: var(--glow-green);
 
   --heat-0: #ebebe6;
   --heat-1: oklch(0.9 0.07 150);
@@ -135,9 +130,9 @@
   --heat-4: oklch(0.5 0.14 150);
   --sweep: rgb(255 255 255 / 0.75);
 
-  /* Pastel panels behind phone screenshots */
-  --panel-a: oklch(0.88 0.08 150);
-  --panel-b: oklch(0.86 0.08 230);
+  /* Subtle tint behind phone screenshots */
+  --panel-a: color-mix(in srgb, var(--action) 12%, transparent);
+  --panel-b: transparent;
   --placeholder-stripe-a: rgb(255 255 255 / 0.75);
   --placeholder-stripe-b: rgb(255 255 255 / 0.5);
 
@@ -154,21 +149,12 @@
 
   --grad-signature: linear-gradient(
     90deg,
-    var(--green),
-    var(--blue),
-    var(--purple),
-    var(--green)
+    var(--action),
+    var(--action-hover),
+    var(--action)
   );
-  --grad-progress: linear-gradient(
-    90deg,
-    var(--green),
-    var(--blue),
-    var(--purple)
-  );
+  --grad-progress: linear-gradient(var(--action), var(--action));
 
-  --shadow-card:
-    0 0 0 1px var(--glass-rim), 0 12px 34px -18px rgb(24 58 47 / 28%);
-  --shadow-card-lift: 0 18px 42px -18px rgb(24 58 47 / 35%);
   --shadow-photo: 0 -10px 40px rgb(0 0 0 / 0.2);
 
   --container: 1168px;
@@ -189,26 +175,22 @@
   --bg-grid: #17191d;
   --grid-opacity: 1;
   --surface: #16181d;
-  --glass: rgb(15 28 51 / 75%);
-  --glass-edge: rgb(171 206 255 / 20%);
-  --glass-rim: rgb(4 10 26 / 22%);
-  --control-base: #304d80;
-  --control: rgb(48 77 128 / 90%);
-  --control-hover: #3d6099;
-  --control-edge: #7097d2;
-  --on-control: #dbedff;
-  --action: #ffd47b;
-  --action-end: #ffac60;
-  --action-hover: #ffe69b;
-  --action-edge: #ffca76;
-  --on-action: #402510;
+  --glass: rgb(12 28 36 / 64%);
+  --control-base: #233b40;
+  --control: rgb(20 41 46 / 48%);
+  --control-hover: #29474b;
+  --control-edge: rgb(168 210 201 / 42%);
+  --on-control: #cee4df;
+  --action: #9dcec2;
+  --action-hover: #b8e0d6;
+  --on-action: #102d2c;
   --surface-muted: #1b1d22;
   --tile-border: #22242a;
-  --chip: #213451;
+  --chip: #213337;
   --border: #25272e;
   --border-strong: #2a2c33;
-  --divider: #22242a;
-  --row-divider: #1d1f24;
+  --divider: color-mix(in srgb, var(--ink) 18%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 12%, transparent);
 
   --ink: #ecedf0;
   --ink-body: #c9cbd1;
@@ -234,10 +216,10 @@
   --red-ink: oklch(0.72 0.14 25);
   --status-ink: oklch(0.78 0.13 150);
 
-  --glow-green: oklch(0.6 0.15 150 / 0.35);
-  --glow-purple: oklch(0.6 0.15 300 / 0.3);
-  --glow-blue: oklch(0.6 0.15 230 / 0.3);
-  --glow-orange: oklch(0.6 0.15 50 / 0.3);
+  --glow-green: color-mix(in srgb, var(--action) 9%, transparent);
+  --glow-purple: var(--glow-green);
+  --glow-blue: var(--glow-green);
+  --glow-orange: var(--glow-green);
 
   --heat-0: #1d1f24;
   --heat-1: oklch(0.35 0.07 150);
@@ -246,16 +228,12 @@
   --heat-4: oklch(0.76 0.15 150);
   --sweep: rgb(255 255 255 / 0.08);
 
-  --panel-a: oklch(0.42 0.07 150);
-  --panel-b: oklch(0.4 0.07 230);
+  --panel-a: color-mix(in srgb, var(--action) 12%, transparent);
+  --panel-b: transparent;
   --placeholder-stripe-a: rgb(255 255 255 / 0.1);
   --placeholder-stripe-b: rgb(255 255 255 / 0.05);
 
   --code-bg: #0a0b0d;
-
-  --shadow-card:
-    0 0 0 1px var(--glass-rim), 0 16px 38px -18px rgb(1 6 22 / 64%);
-  --shadow-card-lift: 0 20px 44px -16px rgb(1 6 22 / 76%);
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -755,18 +733,29 @@ html[data-vt='theme']::view-transition-new(root) {
     text-wrap: balance;
   }
 
+  /* Let broad sections share the landscape. Only links need a full outline. */
   .card {
     position: relative;
+    border-block-start: 1px solid var(--divider);
+  }
+
+  .card.lift {
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 14%, transparent);
+  }
+
+  /* The activity grid overlaps the phone artwork. */
+  .card.heat-card {
     background: var(--glass);
-    border: 1px solid var(--glass-edge);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
-    border-radius: 18px;
-    box-shadow: var(--shadow-card);
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    .card,
+    .card.heat-card,
     .btn.btn-outline {
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -788,15 +777,15 @@ html[data-vt='theme']::view-transition-new(root) {
   .lift {
     transition:
       transform var(--dur-3) var(--ease-out),
-      box-shadow var(--dur-3) var(--ease-out),
+      background-color var(--dur-3) var(--ease-out),
       border-color var(--dur-3) var(--ease-out);
   }
 
   @media (hover: hover) {
-    .lift:hover {
+    .card.lift:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-card-lift);
-      border-color: color-mix(in oklch, var(--ink) 20%, var(--border));
+      background-color: var(--control);
+      border-color: var(--control-edge);
     }
   }
 
@@ -812,7 +801,7 @@ html[data-vt='theme']::view-transition-new(root) {
       transition: opacity var(--dur-3) var(--ease-out);
       background: radial-gradient(
         300px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in oklch, var(--spot, var(--blue)) 12%, transparent),
+        color-mix(in oklch, var(--action) 8%, transparent),
         transparent 60%
       );
     }
@@ -900,14 +889,9 @@ html[data-vt='theme']::view-transition-new(root) {
   }
 
   .btn-primary {
-    background: linear-gradient(115deg, transparent 12%, var(--action-end))
-      var(--action);
-    border-color: var(--action-edge);
+    background: var(--action);
     font-weight: 600;
     color: var(--on-action);
-    box-shadow:
-      inset 0 1px rgb(255 244 198 / 55%),
-      0 5px 14px -7px rgb(153 65 21 / 48%);
   }
 
   .btn-outline {
@@ -949,7 +933,7 @@ html[data-vt='theme']::view-transition-new(root) {
     padding: 13px 14px;
     border-radius: 10px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--control);
     color: var(--ink);
     font-size: 15px;
     line-height: 1.4;

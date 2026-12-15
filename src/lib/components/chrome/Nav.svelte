@@ -31,40 +31,17 @@
     SITE_ROUTES.find((route) => route.id === active)?.label ?? '~/'
   )
 
-  // --- Sticky behaviour (MOTION §5) ----------------------------------------
-  // Transparent at the top; after 24px it gains a blurred backdrop.
-  // Scrolling down past 400px tucks it away; any scroll up brings it
-  // back. Reads window.scrollY, which Lenis keeps current, so the two never
-  // disagree about where the page is.
+  // The navbar stays pinned. Only its backdrop changes as the page scrolls.
   let scrolled = $state(false)
-  let tucked = $state(false)
-  let header: HTMLElement
 
   onMount(() => {
-    let lastY = window.scrollY
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      const y = window.scrollY
-      scrolled = y > 24
-      const focusInside = header.contains(document.activeElement)
-      if (y < 400 || focusInside || ui.menuOpen) tucked = false
-      else if (y > lastY + 4) tucked = true
-      else if (y < lastY - 4) tucked = false
-      lastY = y
-    }
-
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      scrolled = window.scrollY > 24
     }
 
-    update()
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   })
 
   // --- The sliding underline (MOTION §3) -------------------------------------
@@ -104,13 +81,7 @@
   }
 </script>
 
-<header
-  bind:this={header}
-  class="nav enter-down"
-  class:scrolled
-  class:tucked
-  style:--d="0ms"
->
+<header class="nav enter-down" class:scrolled style:--d="0ms">
   <div class="container-page row">
     <!-- Left: brand, or a breadcrumb on detail pages -->
     <div class="left">
@@ -193,7 +164,6 @@
     height: 72px;
     font-family: var(--font-mono);
     font-size: 14px;
-    transition: transform 250ms var(--ease-out);
   }
 
   /* The backdrop fades in on its own layer so the bar's text never blurs. */
@@ -225,10 +195,6 @@
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
-  }
-
-  .nav.tucked {
-    transform: translateY(-100%);
   }
 
   .row {

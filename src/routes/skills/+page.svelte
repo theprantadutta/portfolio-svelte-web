@@ -50,7 +50,7 @@
         </div>
       {/each}
       <p class="legend enter" style:--d="{300 + data.groups.length * 50}ms">
-        dark chip = daily driver · light chip = comfortable
+        bold = daily driver · regular = comfortable
       </p>
     </div>
 

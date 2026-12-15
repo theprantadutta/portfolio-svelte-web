@@ -130,17 +130,17 @@
   }
 
   .article-body :global(.heading-anchor:hover) {
-    color: var(--blue-ink);
+    color: var(--on-control);
   }
 
   .article-body :global(a:not(.heading-anchor, .article-body-image-wrapper)) {
-    color: var(--blue-ink);
+    color: var(--on-control);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: color-mix(
       in oklch,
-      var(--blue-ink) 40%,
+      var(--on-control) 40%,
       transparent
     );
   }
@@ -153,7 +153,7 @@
   .article-body :global(:not(pre) > code) {
     padding: 2px 6px;
     border-radius: 6px;
-    background: var(--chip);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 0.82em;
     color: var(--ink);
@@ -173,7 +173,7 @@
 
   .article-body :global(blockquote) {
     padding: 2px 0 2px 18px;
-    border-left: 3px solid var(--border-strong);
+    border-left: 3px solid var(--control-edge);
     color: var(--ink-2);
   }
 
@@ -193,7 +193,7 @@
     height: auto;
     margin-inline: auto;
     border-radius: 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--divider);
   }
 
   .article-body :global(iframe) {
@@ -219,7 +219,7 @@
 
   .article-body :global(.table-wrap) {
     overflow-x: auto;
-    border: 1px solid var(--border);
+    border: 1px solid var(--divider);
     border-radius: 14px;
   }
 
@@ -238,7 +238,7 @@
   }
 
   .article-body :global(th) {
-    background: var(--surface-muted);
+    background: var(--control);
     color: var(--ink);
     font-weight: 600;
   }

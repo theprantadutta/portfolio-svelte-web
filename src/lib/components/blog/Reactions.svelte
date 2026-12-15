@@ -162,8 +162,8 @@
     min-height: 36px;
     padding: 7px 11px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    border: 1px solid var(--control-edge);
+    background: var(--control);
     color: var(--ink);
     font-size: 14px;
     line-height: 1;
@@ -177,12 +177,9 @@
   }
 
   .reaction.on {
-    border-color: var(--blue);
-    background: oklch(0.95 0.03 230);
-  }
-
-  :global([data-theme='dark']) .reaction.on {
-    background: color-mix(in oklch, var(--blue) 18%, var(--surface));
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   .emoji {
@@ -239,7 +236,7 @@
     }
   }
 
-  /* The phone version: a dark bar floating over the article (M4). */
+  /* Give mobile reactions enough contrast over article images. */
   .bar {
     position: fixed;
     z-index: 30;
@@ -251,10 +248,9 @@
     gap: 6px;
     padding: 8px;
     border-radius: 18px;
-    background: rgb(21 23 28 / 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.5);
+    background: var(--control-base);
+    border: 1px solid var(--divider);
+    box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.35);
   }
 
   .bar .reaction {
@@ -262,12 +258,11 @@
     padding: 9px 10px;
     border: 0;
     border-radius: 12px;
-    background: transparent;
-    color: #fff;
   }
 
-  .bar .reaction.on {
-    background: rgb(255 255 255 / 0.18);
+  .bar .reaction:not(.on) {
+    background: transparent;
+    color: var(--on-control);
   }
 
   .share {
@@ -275,8 +270,8 @@
     min-height: 44px;
     padding: 9px 14px;
     border-radius: 12px;
-    background: #fff;
-    color: #15171c;
+    background: var(--action);
+    color: var(--on-action);
     font-family: var(--font-mono);
     font-size: 12px;
   }

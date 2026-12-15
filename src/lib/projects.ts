@@ -377,29 +377,6 @@ export const projectChangelog = (
   return rows
 }
 
-/** Lane colour for each changelog type: feat green, perf blue, init orange… */
-export const CHANGELOG_COLORS: Record<ChangelogType, string> = {
-  feat: 'var(--green)',
-  fix: 'var(--red)',
-  perf: 'var(--blue)',
-  release: 'var(--purple)',
-  init: 'var(--orange)',
-  docs: 'var(--orange)',
-  refactor: 'var(--cyan)',
-  chore: 'var(--ink-4)',
-}
-
-export const CHANGELOG_INK: Record<ChangelogType, string> = {
-  feat: 'var(--green-ink)',
-  fix: 'var(--red-ink)',
-  perf: 'var(--blue-ink)',
-  release: 'var(--purple-ink)',
-  init: 'var(--orange-ink)',
-  docs: 'var(--orange-ink)',
-  refactor: 'var(--blue-ink)',
-  chore: 'var(--ink-3)',
-}
-
 /** Projects published on a store, which is what "public apps" counts. */
 export const isPublicApp = (
   project: Pick<ProjectDataAttributes, 'googlePlayLink' | 'appStoreLink'>

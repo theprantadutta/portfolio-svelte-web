@@ -34,7 +34,6 @@
   bind:this={card}
   class="card lift spotlight pr"
   data-phase={phase}
-  style:--spot="var(--purple)"
   style:--n={index}
   use:spotlight
   use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
@@ -48,7 +47,7 @@
   >
     <span class="top">
       <span class="repo">{pr.repo}</span>
-      <span class="merged"><span aria-hidden="true">⇄</span> merged</span>
+      <span class="merge-badge"><span aria-hidden="true">⇄</span> merged</span>
     </span>
     <span class="title">{pr.title}</span>
     <span class="diff">
@@ -102,21 +101,6 @@
     color: var(--ink-2);
   }
 
-  .merged {
-    flex: none;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--purple);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  :global([data-theme='dark']) .merged {
-    color: #15171c;
-  }
-
   .title {
     font-size: 18px;
     font-weight: 600;
@@ -162,7 +146,7 @@
   }
 
   .blocks .none {
-    background: var(--chip);
+    background: var(--divider);
   }
 
   /* Squares fill 40ms apart; the badge glows once (MOTION §4 "Open-source"). */
@@ -176,7 +160,7 @@
       calc(600ms + var(--n) * 50ms + var(--b) * 40ms) both;
   }
 
-  :global(html[data-ready]) .pr[data-phase='idle'] .merged {
+  :global(html[data-ready]) .pr[data-phase='idle'] .merge-badge {
     animation: merged-glow 1.2s var(--ease-out) calc(600ms + var(--n) * 50ms) 1;
   }
 
@@ -184,22 +168,22 @@
     animation: pop 300ms var(--ease-spring) calc(var(--b) * 40ms) both;
   }
 
-  .pr[data-phase='play'] .merged {
+  .pr[data-phase='play'] .merge-badge {
     animation: merged-glow 1.2s var(--ease-out) 1;
   }
 
   @keyframes merged-glow {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in oklch, var(--purple) 55%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--action) 55%, transparent);
     }
     100% {
-      box-shadow: 0 0 0 10px color-mix(in oklch, var(--purple) 0%, transparent);
+      box-shadow: 0 0 0 10px color-mix(in oklch, var(--action) 0%, transparent);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .blocks i,
-    .merged {
+    .merge-badge {
       animation: none !important;
       scale: none !important;
     }

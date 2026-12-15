@@ -43,13 +43,6 @@
     ]
     return all.flatMap(([kind, href]) => (href ? [{ kind, href }] : []))
   })
-
-  const STATUS_TONE = {
-    live: 'green',
-    'in progress': 'orange',
-    planned: 'blue',
-  } as const
-  const tone = $derived(STATUS_TONE[project.status])
 </script>
 
 <article
@@ -59,16 +52,8 @@
 >
   <div class="body">
     <div class="pills">
-      <span
-        class="pill"
-        style:--pill="var(--orange)"
-        style:--pill-ink="var(--orange-ink)">📌 pinned</span
-      >
-      <span
-        class="pill"
-        style:--pill="var(--{tone})"
-        style:--pill-ink="var(--{tone}-ink)">● {project.status}</span
-      >
+      <span class="pill">pinned</span>
+      <span class="pill">● {project.status}</span>
     </div>
 
     <h2 id="pinned-title" class="title">
@@ -78,9 +63,7 @@
         style:view-transition-name="project-title-{project.slug}"
         >{project.title}</a
       >
-      <span class="live-m" style:color="var(--{tone}-ink)"
-        >● {project.status}</span
-      >
+      <span class="live-m">● {project.status}</span>
     </h2>
 
     <p class="desc">{project.description}</p>
@@ -177,6 +160,8 @@
   }
 
   .pills {
+    --pill: var(--control-edge);
+    --pill-ink: var(--on-control);
     display: flex;
     gap: 8px;
   }
@@ -202,6 +187,7 @@
   }
 
   .live-m {
+    color: var(--on-control);
     display: none;
   }
 
@@ -233,7 +219,7 @@
   }
 
   .stats dd.good {
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .stats dt {

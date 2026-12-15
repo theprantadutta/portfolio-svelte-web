@@ -1,9 +1,5 @@
 <script lang="ts">
-  import {
-    CHANGELOG_COLORS,
-    CHANGELOG_INK,
-    type ChangelogRow,
-  } from '#lib/projects.js'
+  import type { ChangelogRow } from '#lib/projects.js'
   import { reveal } from '#lib/motion/reveal.js'
 
   let { rows }: { rows: ChangelogRow[] } = $props()
@@ -17,13 +13,11 @@
       <li>
         <span class="lane" aria-hidden="true">
           <span class="line"></span>
-          <span class="node" style:--c={CHANGELOG_COLORS[row.type]}></span>
+          <span class="node"></span>
         </span>
         <span class="hash">{row.hash}</span>
         <span class="msg">
-          <span class="type" style:color={CHANGELOG_INK[row.type]}
-            >{row.type}:</span
-          >
+          <span class="type">{row.type}:</span>
           {row.message}
         </span>
         <time class="year" datetime={row.date}>{row.year}</time>
@@ -67,7 +61,7 @@
 
   .line {
     width: 2px;
-    background: var(--border);
+    background: var(--divider);
   }
 
   li:first-child .line {
@@ -89,8 +83,8 @@
     height: 12px;
     margin-top: -6px;
     border-radius: 50%;
-    background: var(--surface);
-    border: 3px solid var(--c);
+    background: var(--control-base);
+    border: 3px solid var(--action);
   }
 
   .hash,
@@ -111,6 +105,7 @@
   }
 
   .type {
+    color: var(--on-control);
     font-family: var(--font-mono);
   }
 

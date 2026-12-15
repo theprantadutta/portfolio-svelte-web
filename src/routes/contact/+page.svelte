@@ -152,7 +152,6 @@
     border-radius: 16px;
     box-shadow: none;
     text-align: left;
-    --spot: var(--green);
   }
 
   .glyph {
@@ -162,8 +161,8 @@
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--control);
+    color: var(--on-control);
   }
 
   .who {
@@ -200,9 +199,7 @@
     align-items: center;
     gap: 12px;
     padding: 18px;
-    border-radius: 16px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-muted);
+    border-top: 1px solid var(--divider);
     color: var(--ink);
     font-size: 14px;
     line-height: 1.4;
@@ -247,8 +244,9 @@
       min-height: 46px;
       padding: 14px 4px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid var(--control-edge);
+      color: var(--on-control);
+      background: var(--control);
       font-family: var(--font-mono);
       font-size: 12px;
     }

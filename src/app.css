@@ -73,28 +73,34 @@
   --bg-grid: #ececea;
   --grid-opacity: 0.6;
   --surface: #ffffff;
+  --glass: rgb(218 232 226 / 78%);
+  --control-base: #d5e3de;
+  --control: color-mix(in srgb, var(--action) 8%, transparent);
+  --control-hover: #cadfd8;
+  --control-edge: rgb(27 77 68 / 40%);
+  --on-control: #1c463e;
+  --action: #235e54;
+  --action-hover: #184a42;
+  --on-action: #f0f8f5;
   --surface-muted: #f6f6f2;
   --tile-border: #ecece6;
-  --chip: #f1f1ec;
+  --chip: #e1efe5;
   --border: #e4e4df;
   --border-strong: #dcdcd6;
-  --divider: #eeeeea;
-  --row-divider: #f2f2ee;
+  --divider: color-mix(in srgb, var(--ink) 28%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 19%, transparent);
 
   --ink: #15171c;
   --ink-body: #33352f;
-  --ink-2: #55574f;
-  --ink-3: #6b6b66;
-  /* The handoff has #9a9a94 here (2.8:1 on white), but it sets hashes, dates
-     and meta in 11–13px type, and the same handoff requires AA. This is the
-     lightest value that clears 4.5:1 on every surface. */
-  --ink-4: #71716b;
+  --ink-2: #363f3a;
+  --ink-3: #404a45;
+  /* Allow extra contrast for small metadata on translucent cards. */
+  --ink-4: #454e49;
   /* Text on a dark --ink fill (primary buttons, dark cards) */
   --on-ink: #ffffff;
   --on-ink-muted: #9a9a94;
 
-  /* Accents share lightness and chroma and differ only in hue. They are the
-     git "lanes": main = blue, open source = purple, writing = orange. */
+  /* Additional hues for data, status and syntax highlighting. */
   --green: oklch(0.62 0.15 150);
   --blue: oklch(0.62 0.15 230);
   --indigo: oklch(0.62 0.15 260);
@@ -112,21 +118,21 @@
   --red-ink: oklch(0.55 0.15 25);
   --status-ink: #3e7a58;
 
-  --glow-green: oklch(0.85 0.1 150 / 0.5);
-  --glow-blue: oklch(0.85 0.1 230 / 0.45);
-  --glow-purple: oklch(0.85 0.1 300 / 0.5);
-  --glow-orange: oklch(0.85 0.1 50 / 0.5);
+  --glow-green: color-mix(in srgb, var(--action) 9%, transparent);
+  --glow-blue: var(--glow-green);
+  --glow-purple: var(--glow-green);
+  --glow-orange: var(--glow-green);
 
-  --heat-0: #ebebe6;
-  --heat-1: oklch(0.9 0.07 150);
-  --heat-2: oklch(0.78 0.12 150);
-  --heat-3: oklch(0.64 0.15 150);
-  --heat-4: oklch(0.5 0.14 150);
-  --sweep: rgb(255 255 255 / 0.75);
+  --heat-0: #b7c9c3;
+  --heat-1: #86c4aa;
+  --heat-2: #4caa86;
+  --heat-3: #207d62;
+  --heat-4: #104d41;
+  --sweep: rgb(255 255 255 / 0.14);
 
-  /* Pastel panels behind phone screenshots */
-  --panel-a: oklch(0.88 0.08 150);
-  --panel-b: oklch(0.86 0.08 230);
+  /* Subtle tint behind phone screenshots */
+  --panel-a: color-mix(in srgb, var(--action) 12%, transparent);
+  --panel-b: transparent;
   --placeholder-stripe-a: rgb(255 255 255 / 0.75);
   --placeholder-stripe-b: rgb(255 255 255 / 0.5);
 
@@ -143,20 +149,12 @@
 
   --grad-signature: linear-gradient(
     90deg,
-    var(--green),
-    var(--blue),
-    var(--purple),
-    var(--green)
+    var(--action),
+    var(--action-hover),
+    var(--action)
   );
-  --grad-progress: linear-gradient(
-    90deg,
-    var(--green),
-    var(--blue),
-    var(--purple)
-  );
+  --grad-progress: linear-gradient(var(--action), var(--action));
 
-  --shadow-card: 0 20px 40px -30px rgb(0 0 0 / 0.3);
-  --shadow-card-lift: 0 28px 50px -28px rgb(0 0 0 / 0.35);
   --shadow-photo: 0 -10px 40px rgb(0 0 0 / 0.2);
 
   --container: 1168px;
@@ -177,20 +175,28 @@
   --bg-grid: #17191d;
   --grid-opacity: 1;
   --surface: #16181d;
+  --glass: rgb(12 28 36 / 80%);
+  --control-base: #233b40;
+  --control: color-mix(in srgb, var(--action) 8%, transparent);
+  --control-hover: #29474b;
+  --control-edge: rgb(168 210 201 / 42%);
+  --on-control: #cee4df;
+  --action: #9dcec2;
+  --action-hover: #b8e0d6;
+  --on-action: #102d2c;
   --surface-muted: #1b1d22;
   --tile-border: #22242a;
-  --chip: #1f2127;
+  --chip: #213337;
   --border: #25272e;
   --border-strong: #2a2c33;
-  --divider: #22242a;
-  --row-divider: #1d1f24;
+  --divider: color-mix(in srgb, var(--ink) 28%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 19%, transparent);
 
   --ink: #ecedf0;
   --ink-body: #c9cbd1;
-  --ink-2: #a2a5ad;
-  --ink-3: #8b8e97;
-  /* Handoff #6b6e77 is 3.5:1 on cards; lightened to clear AA, as above. */
-  --ink-4: #81848d;
+  --ink-2: #c6d1d1;
+  --ink-3: #bdcaca;
+  --ink-4: #b6c5c5;
   --on-ink: #0e0f12;
   --on-ink-muted: #55574f;
 
@@ -210,27 +216,31 @@
   --red-ink: oklch(0.72 0.14 25);
   --status-ink: oklch(0.78 0.13 150);
 
-  --glow-green: oklch(0.6 0.15 150 / 0.35);
-  --glow-purple: oklch(0.6 0.15 300 / 0.3);
-  --glow-blue: oklch(0.6 0.15 230 / 0.3);
-  --glow-orange: oklch(0.6 0.15 50 / 0.3);
+  --glow-green: color-mix(in srgb, var(--action) 9%, transparent);
+  --glow-purple: var(--glow-green);
+  --glow-blue: var(--glow-green);
+  --glow-orange: var(--glow-green);
 
-  --heat-0: #1d1f24;
-  --heat-1: oklch(0.35 0.07 150);
-  --heat-2: oklch(0.48 0.11 150);
-  --heat-3: oklch(0.62 0.14 150);
-  --heat-4: oklch(0.76 0.15 150);
+  --heat-0: #34474e;
+  --heat-1: #356d60;
+  --heat-2: #42967d;
+  --heat-3: #72c8a7;
+  --heat-4: #b4f2d7;
   --sweep: rgb(255 255 255 / 0.08);
 
-  --panel-a: oklch(0.42 0.07 150);
-  --panel-b: oklch(0.4 0.07 230);
+  --panel-a: color-mix(in srgb, var(--action) 12%, transparent);
+  --panel-b: transparent;
   --placeholder-stripe-a: rgb(255 255 255 / 0.1);
   --placeholder-stripe-b: rgb(255 255 255 / 0.05);
 
   --code-bg: #0a0b0d;
+}
 
-  --shadow-card: 0 20px 40px -30px rgb(0 0 0 / 0.8);
-  --shadow-card-lift: 0 28px 50px -28px rgb(0 0 0 / 0.9);
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface);
+    --control: var(--control-base);
+  }
 }
 
 @theme {
@@ -309,11 +319,11 @@
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--green) 25%, transparent);
+    background: color-mix(in srgb, var(--action) 25%, transparent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--action);
     outline-offset: 2px;
   }
 
@@ -723,12 +733,45 @@ html[data-vt='theme']::view-transition-new(root) {
     text-wrap: balance;
   }
 
+  /* Let broad sections share the landscape. Only links need a full outline. */
   .card {
     position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow-card);
+    border-block-start: 1px solid var(--divider);
+  }
+
+  .card.lift {
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 14%, transparent);
+  }
+
+  /* The activity grid overlaps the phone artwork. */
+  .card.heat-card {
+    background: var(--glass);
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .card.heat-card,
+    .btn.btn-outline {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .merge-badge {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--control-edge);
+    background: var(--control);
+    color: var(--on-control);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
   .card-header {
@@ -746,15 +789,15 @@ html[data-vt='theme']::view-transition-new(root) {
   .lift {
     transition:
       transform var(--dur-3) var(--ease-out),
-      box-shadow var(--dur-3) var(--ease-out),
+      background-color var(--dur-3) var(--ease-out),
       border-color var(--dur-3) var(--ease-out);
   }
 
   @media (hover: hover) {
-    .lift:hover {
+    .card.lift:hover {
       transform: translateY(-3px);
-      box-shadow: var(--shadow-card-lift);
-      border-color: color-mix(in oklch, var(--ink) 20%, var(--border));
+      background-color: var(--control);
+      border-color: var(--control-edge);
     }
   }
 
@@ -770,7 +813,7 @@ html[data-vt='theme']::view-transition-new(root) {
       transition: opacity var(--dur-3) var(--ease-out);
       background: radial-gradient(
         300px circle at var(--mx, 50%) var(--my, 50%),
-        color-mix(in oklch, var(--spot, var(--blue)) 12%, transparent),
+        color-mix(in oklch, var(--action) 8%, transparent),
         transparent 60%
       );
     }
@@ -858,14 +901,18 @@ html[data-vt='theme']::view-transition-new(root) {
   }
 
   .btn-primary {
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    font-weight: 600;
+    color: var(--on-action);
   }
 
   .btn-outline {
-    background: var(--surface);
-    border-color: var(--border-strong);
-    color: var(--ink);
+    background: var(--control);
+    border-color: var(--control-edge);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: var(--on-control);
+    font-weight: 500;
   }
 
   .btn .arrow {
@@ -875,6 +922,7 @@ html[data-vt='theme']::view-transition-new(root) {
 
   @media (hover: hover) {
     .btn-primary:hover {
+      background-color: var(--action-hover);
       transform: translateY(-1px);
     }
 
@@ -883,7 +931,8 @@ html[data-vt='theme']::view-transition-new(root) {
     }
 
     .btn-outline:hover {
-      border-color: var(--ink);
+      background: var(--control-hover);
+      border-color: var(--on-control);
     }
 
     .btn-outline:hover .arrow-ne {
@@ -895,27 +944,27 @@ html[data-vt='theme']::view-transition-new(root) {
     width: 100%;
     padding: 13px 14px;
     border-radius: 10px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    border: 1px solid var(--control-edge);
+    background: var(--control);
     color: var(--ink);
     font-size: 15px;
     line-height: 1.4;
-    caret-color: var(--blue);
+    caret-color: var(--action);
     transition:
       border-color var(--dur-2) var(--ease-out),
       box-shadow var(--dur-2) var(--ease-out);
   }
 
   .field::placeholder {
-    color: var(--ink-4);
+    color: var(--ink-2);
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--blue);
+    border-color: var(--action);
     box-shadow:
-      0 0 0 1px var(--blue),
-      0 0 0 5px color-mix(in oklch, var(--blue) 15%, transparent);
+      0 0 0 1px var(--action),
+      0 0 0 5px color-mix(in oklch, var(--action) 15%, transparent);
   }
 
   .skeleton {

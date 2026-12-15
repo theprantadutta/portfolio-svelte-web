@@ -24,10 +24,17 @@
     padding-block: 22px 28px;
     border-top: 1px solid var(--divider);
     font-family: var(--font-mono);
-    font-size: 12px;
+    /* Feather the artwork behind the two lines without a solid panel. */
+    background: radial-gradient(
+      ellipse 65% 75% at center,
+      color-mix(in srgb, var(--bg) 68%, transparent),
+      transparent
+    );
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.5;
     text-align: center;
-    color: var(--ink-3);
+    color: var(--ink);
   }
 
   small {
@@ -40,10 +47,7 @@
   }
 
   .ai {
-    background-image: var(--grad-signature);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--on-control);
     font-weight: 700;
   }
 </style>

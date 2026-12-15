@@ -68,9 +68,9 @@
   }
 
   const STATUS = {
-    live: { label: 'live in production', tone: 'green' },
-    'in progress': { label: 'in progress', tone: 'orange' },
-    planned: { label: 'planned', tone: 'blue' },
+    live: 'live in production',
+    'in progress': 'in progress',
+    planned: 'planned',
   } as const
 
   const KIND_LABEL = {
@@ -172,8 +172,8 @@
       <div class="badges enter" style:--d="60ms">
         <span
           class="pill"
-          style:--pill="var(--{status.tone})"
-          style:--pill-ink="var(--{status.tone}-ink)">● {status.label}</span
+          style:--pill="var(--control-edge)"
+          style:--pill-ink="var(--on-control)">● {status}</span
         >
         <span class="pill">{KIND_LABEL[project.kind]}</span>
       </div>
@@ -299,8 +299,7 @@
       </section>
 
       {#if project.impactStats.length}
-        <section class="impact" aria-label="Impact">
-          <span class="impact-glow" aria-hidden="true"></span>
+        <section class="card impact" aria-label="Impact">
           <h2>IMPACT</h2>
           <dl>
             {#each project.impactStats as stat (stat.id)}
@@ -431,35 +430,8 @@
     flex-direction: column;
     gap: 14px;
     padding: 22px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+
     color: var(--ink);
-  }
-
-  :global([data-theme='dark']) .impact {
-    background: var(--surface-muted);
-    border-color: var(--border-strong);
-  }
-
-  .impact-glow {
-    position: absolute;
-    top: -80px;
-    right: -80px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--glow-green), transparent 65%);
-  }
-
-  /* The theme's dark glow is tuned for whole pages; a card this size needs
-     the stronger one. */
-  :global([data-theme='dark']) .impact-glow {
-    background: radial-gradient(
-      circle,
-      oklch(0.62 0.15 150 / 0.6),
-      transparent 65%
-    );
   }
 
   .impact h2 {
@@ -492,7 +464,7 @@
   }
 
   .impact dd.good {
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .impact dt {
@@ -524,11 +496,11 @@
     flex: 1;
     height: 8px;
     border-radius: 4px;
-    background: var(--chip);
+    background: var(--control);
   }
 
   .meter span.on {
-    background: var(--green);
+    background: var(--action);
     animation: meter-in 400ms var(--ease-out) calc(600ms + var(--i) * 60ms) both;
     transform-origin: left;
   }
@@ -590,7 +562,7 @@
   }
 
   .prose :global(a) {
-    color: var(--blue-ink);
+    color: var(--on-control);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -598,7 +570,7 @@
   .prose :global(code) {
     padding: 2px 6px;
     border-radius: 6px;
-    background: var(--chip);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 0.88em;
   }
@@ -619,7 +591,7 @@
   .prose :global(blockquote) {
     margin: 0 0 1em;
     padding: 2px 0 2px 16px;
-    border-left: 2px solid var(--green);
+    border-left: 2px solid var(--action);
     color: var(--ink-2);
   }
 

@@ -233,7 +233,7 @@
     margin: 0;
     overflow: hidden;
     border-radius: 18px;
-    background: var(--chip);
+    background: var(--control);
     aspect-ratio: 1000 / 420;
   }
 
@@ -269,7 +269,7 @@
   }
 
   .source {
-    color: var(--blue-ink);
+    color: var(--on-control);
   }
 
   .source:hover {

@@ -85,7 +85,7 @@
     bottom: 0;
     left: 0;
     border-radius: 999px;
-    background: var(--ink);
+    background: var(--action);
     pointer-events: none;
     visibility: hidden;
   }
@@ -100,9 +100,9 @@
     min-height: 38px;
     padding: 9px 14px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
+    border: 1px solid var(--control-edge);
+    background: var(--control);
+    color: var(--on-control);
     white-space: nowrap;
     transition:
       color var(--dur-3) var(--ease-in-out),
@@ -111,9 +111,9 @@
   }
 
   .filter[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--on-ink);
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   /* Once the shared pill exists, the button goes see-through above it. */
@@ -122,11 +122,12 @@
   }
 
   .filter:hover:not([aria-pressed='true']) {
-    border-color: var(--ink);
+    border-color: var(--on-control);
+    background: var(--control-hover);
   }
 
   .count {
-    opacity: 0.55;
+    opacity: 0.85;
   }
 
   @media (max-width: 767px) {

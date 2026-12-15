@@ -1,6 +1,5 @@
 <script lang="ts">
   import PostCard from '#components/blog/PostCard.svelte'
-  import PageGlow from '#components/chrome/PageGlow.svelte'
   import CommitGraph from '#components/git/CommitGraph.svelte'
   import Heatmap from '#components/git/Heatmap.svelte'
   import FeaturedProject from '#components/projects/FeaturedProject.svelte'
@@ -8,7 +7,6 @@
   import CvButton from '#components/ui/CvButton.svelte'
   import WordReveal from '#components/ui/WordReveal.svelte'
   import { heroStats, home, profile } from '#lib/data/profile.js'
-  import { ambient } from '#lib/motion/ambient.js'
   import { reveal } from '#lib/motion/reveal.js'
   import { SITE_URL } from '#lib/site.js'
   import type { PageData } from './$types'
@@ -41,22 +39,6 @@
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content="{SITE_URL}/og/home.png" />
 </svelte:head>
-
-<PageGlow
-  glows={[
-    { hue: 'green', width: 700, height: 500, right: -100, top: -200, drift: 2 },
-    {
-      hue: 'purple',
-      width: 600,
-      height: 500,
-      left: -200,
-      top: 610,
-      drift: 1,
-      duration: 16,
-      darkOnly: true,
-    },
-  ]}
-/>
 
 <div class="container-page page">
   <section class="hero" aria-labelledby="hero-title">
@@ -159,8 +141,7 @@
     </section>
   {/if}
 
-  <section class="closing" aria-labelledby="closing-title" use:reveal>
-    <div class="closing-glow ambient" use:ambient aria-hidden="true"></div>
+  <section class="card closing" aria-labelledby="closing-title" use:reveal>
     <div class="closing-text">
       <p class="closing-command">{home.closing.command}</p>
       <h2 id="closing-title">{home.closing.title}</h2>
@@ -196,6 +177,7 @@
   }
 
   .hero {
+    padding-block: 28px clamp(112px, 12vw, 200px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px;
     gap: 48px;
@@ -301,7 +283,7 @@
     padding-block: 8px;
     font-family: var(--font-mono);
     font-size: 13px;
-    color: var(--blue-ink);
+    color: var(--action);
   }
 
   .more-link .arrow {
@@ -338,7 +320,6 @@
     flex: 1;
   }
 
-  /* Follows the theme, like the open-source banner: a card with a soft glow. */
   .closing {
     position: relative;
     display: grid;
@@ -348,21 +329,6 @@
     margin-top: 44px;
     padding: 28px 30px;
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--surface);
-  }
-
-  .closing-glow {
-    position: absolute;
-    top: -110px;
-    right: -100px;
-    width: 500px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, var(--glow-green), transparent 65%);
-    animation: drift2 12s ease-in-out infinite;
-    pointer-events: none;
   }
 
   .closing-text,
@@ -419,6 +385,7 @@
     .hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 28px;
+      padding-block: 16px 96px;
     }
 
     .closing {
@@ -503,13 +470,6 @@
 
     .closing {
       padding: 22px 20px;
-    }
-
-    .closing-glow {
-      top: -120px;
-      right: -130px;
-      width: 340px;
-      height: 240px;
     }
 
     .closing h2 {

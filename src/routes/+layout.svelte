@@ -158,7 +158,7 @@
 </svelte:head>
 
 <div class="app">
-  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="landscape" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <NavProgress />
@@ -194,18 +194,37 @@
     overflow-x: clip;
   }
 
-  /* The 40px grid behind everything. It scrolls with the page, like the
-     artboards in the design. */
-  .grid-bg {
-    position: absolute;
+  /* Keep the horizon in view on long pages without stretching the artwork. */
+  .landscape {
+    position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background-image:
-      linear-gradient(var(--bg-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity: var(--grid-opacity);
+    background: url('/hills-day.webp') center bottom / cover no-repeat;
+    /* Let the painting show most clearly in the margins around the text. */
+    mask-image: linear-gradient(
+      to right,
+      black,
+      rgb(0 0 0 / 22%) max(var(--gutter), 50% - var(--container) / 2),
+      rgb(0 0 0 / 22%) min(100% - var(--gutter), 50% + var(--container) / 2),
+      black
+    );
+  }
+
+  :global([data-theme='dark']) .landscape {
+    background-image: url('/hills-night.webp');
+  }
+
+  @media (max-width: 1023px) {
+    .landscape {
+      background-position: 64% bottom;
+      mask-image: linear-gradient(
+        rgb(0 0 0 / 24%),
+        rgb(0 0 0 / 18%) 45%,
+        rgb(0 0 0 / 25%) 85%,
+        rgb(0 0 0 / 24%)
+      );
+    }
   }
 
   main {
@@ -221,8 +240,8 @@
     left: 8px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
     font-family: var(--font-mono);
     font-size: 13px;
     translate: 0 -200%;

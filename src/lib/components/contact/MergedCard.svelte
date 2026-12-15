@@ -55,8 +55,8 @@
   .badge {
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--purple);
-    color: #fff;
+    background: var(--action);
+    color: var(--on-action);
     font-size: 12px;
     font-weight: 600;
     animation: badge-glow 1.2s var(--ease-out) 200ms 1 both;
@@ -64,10 +64,10 @@
 
   @keyframes badge-glow {
     from {
-      box-shadow: 0 0 0 0 color-mix(in oklch, var(--purple) 60%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--action) 60%, transparent);
     }
     to {
-      box-shadow: 0 0 0 12px color-mix(in oklch, var(--purple) 0%, transparent);
+      box-shadow: 0 0 0 12px color-mix(in oklch, var(--action) 0%, transparent);
     }
   }
 
@@ -90,7 +90,7 @@
     margin: 0;
     padding: 10px 12px;
     border-radius: 10px;
-    background: var(--chip);
+    background: var(--control);
     color: var(--ink);
     overflow-wrap: anywhere;
   }

@@ -80,7 +80,7 @@
   }
 
   .latest {
-    color: var(--orange-ink);
+    color: var(--on-control);
   }
 
   .title {

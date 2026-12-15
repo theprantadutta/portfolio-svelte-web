@@ -6,15 +6,9 @@
   }
 
   export const LANE_COLOR: Record<Lane, string> = {
-    main: 'var(--blue)',
-    oss: 'var(--purple)',
-    writing: 'var(--orange)',
-  }
-
-  export const LANE_INK: Record<Lane, string> = {
-    main: 'var(--blue-ink)',
-    oss: 'var(--purple-ink)',
-    writing: 'var(--orange-ink)',
+    main: 'var(--action)',
+    oss: 'var(--ink-3)',
+    writing: 'var(--control-edge)',
   }
 </script>
 
@@ -107,16 +101,12 @@
           </span>
           <span class="hash">{commit.hash}</span>
           <span class="msg">
-            <span class="type" style:color={LANE_INK[commit.lane]}
-              >{commit.type}</span
-            >
+            <span class="type">{commit.type}</span>
             {commit.message}
             <span class="meta-m">{commit.hash} · {commit.year}</span>
           </span>
-          <span
-            class="tag"
-            style:--pill={LANE_COLOR[commit.lane]}
-            style:--pill-ink={LANE_INK[commit.lane]}>{commit.tag}</span
+          <span class="tag" style:--pill={LANE_COLOR[commit.lane]}
+            >{commit.tag}</span
           >
           <span class="year">{commit.year}</span>
         </button>
@@ -156,7 +146,7 @@
 <style>
   .graph {
     overflow: hidden;
-    box-shadow: 0 20px 40px -28px rgb(0 0 0 / 0.25);
+    border-bottom: 1px solid var(--divider);
   }
 
   .legend {
@@ -218,7 +208,7 @@
 
   .row:hover,
   .item.open .row {
-    background: var(--surface-muted);
+    background: var(--control);
   }
 
   .lanes {
@@ -292,6 +282,7 @@
   }
 
   .type {
+    color: var(--on-control);
     font-family: var(--font-mono);
     font-weight: 500;
   }
@@ -304,7 +295,7 @@
     padding: 3px 10px;
     border-radius: 999px;
     border: 1px solid var(--pill);
-    color: var(--pill-ink);
+    color: var(--on-control);
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.4;
@@ -312,7 +303,7 @@
 
   .detail {
     align-items: stretch;
-    background: var(--surface-muted);
+    background: var(--control);
   }
 
   .detail .lanes {
@@ -335,7 +326,7 @@
   .view {
     font-family: var(--font-mono);
     font-size: 13px;
-    color: var(--blue-ink);
+    color: var(--on-control);
   }
 
   .view:hover {

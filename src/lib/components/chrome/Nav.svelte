@@ -31,40 +31,17 @@
     SITE_ROUTES.find((route) => route.id === active)?.label ?? '~/'
   )
 
-  // --- Sticky behaviour (MOTION §5) ----------------------------------------
-  // Transparent at the top; after 24px it gains a blurred backdrop and a
-  // border. Scrolling down past 400px tucks it away; any scroll up brings it
-  // back. Reads window.scrollY, which Lenis keeps current, so the two never
-  // disagree about where the page is.
+  // The navbar stays pinned. Only its backdrop changes as the page scrolls.
   let scrolled = $state(false)
-  let tucked = $state(false)
-  let header: HTMLElement
 
   onMount(() => {
-    let lastY = window.scrollY
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      const y = window.scrollY
-      scrolled = y > 24
-      const focusInside = header.contains(document.activeElement)
-      if (y < 400 || focusInside || ui.menuOpen) tucked = false
-      else if (y > lastY + 4) tucked = true
-      else if (y < lastY - 4) tucked = false
-      lastY = y
-    }
-
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      scrolled = window.scrollY > 24
     }
 
-    update()
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   })
 
   // --- The sliding underline (MOTION §3) -------------------------------------
@@ -104,13 +81,7 @@
   }
 </script>
 
-<header
-  bind:this={header}
-  class="nav enter-down"
-  class:scrolled
-  class:tucked
-  style:--d="0ms"
->
+<header class="nav enter-down" class:scrolled style:--d="0ms">
   <div class="container-page row">
     <!-- Left: brand, or a breadcrumb on detail pages -->
     <div class="left">
@@ -193,7 +164,6 @@
     height: 72px;
     font-family: var(--font-mono);
     font-size: 14px;
-    transition: transform 250ms var(--ease-out);
   }
 
   /* The backdrop fades in on its own layer so the bar's text never blurs. */
@@ -201,10 +171,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: color-mix(in oklch, var(--bg) 80%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    pointer-events: none;
+    background: var(--control-base);
     opacity: 0;
     transition: opacity var(--dur-2) linear;
   }
@@ -213,8 +181,20 @@
     opacity: 1;
   }
 
-  .nav.tucked {
-    transform: translateY(-100%);
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nav::before {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav::before {
+      background: var(--control-base);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .row {
@@ -307,7 +287,7 @@
     right: 0;
     bottom: -2px;
     height: 2px;
-    background: var(--orange);
+    background: var(--action);
     opacity: 0;
     transition: opacity var(--dur-2) linear;
   }
@@ -330,7 +310,7 @@
     bottom: -2px;
     width: 100px;
     height: 2px;
-    background: var(--orange);
+    background: var(--action);
     transform-origin: left;
     pointer-events: none;
     visibility: hidden;
@@ -350,8 +330,9 @@
     display: inline-flex;
     padding: 8px 14px;
     border-radius: 8px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    font-weight: 600;
+    color: var(--on-action);
     white-space: nowrap;
     transition: transform var(--dur-2) var(--ease-out);
   }
@@ -422,7 +403,7 @@
       padding: 0 14px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--control);
     }
 
     .menu-button {
@@ -432,7 +413,7 @@
       height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--control);
       color: var(--ink);
     }
   }

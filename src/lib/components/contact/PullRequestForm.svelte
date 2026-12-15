@@ -201,12 +201,7 @@
         <div class="chips">
           {#each CONTACT_LABELS as label (label.id)}
             {@const on = labels.includes(label.id)}
-            <label
-              class="label-chip"
-              class:on
-              style:--tone="var(--{label.tone})"
-              style:--tone-ink="var(--{label.tone}-ink)"
-            >
+            <label class="label-chip" class:on>
               <input
                 type="checkbox"
                 name="labels"
@@ -262,7 +257,6 @@
     flex-direction: column;
     gap: 16px;
     padding: 26px;
-    border-radius: 20px;
   }
 
   .branch {
@@ -278,7 +272,7 @@
   .ref {
     padding: 4px 10px;
     border-radius: 6px;
-    background: var(--chip);
+    background: var(--control);
   }
 
   .state {
@@ -286,7 +280,7 @@
   }
 
   .ok {
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .bad {
@@ -349,8 +343,9 @@
     min-height: 34px;
     padding: 7px 12px;
     border-radius: 999px;
-    border: 1px solid var(--tone);
-    color: var(--tone-ink);
+    border: 1px solid var(--control-edge);
+    background: var(--control);
+    color: var(--on-control);
     font-family: var(--font-mono);
     font-size: 13px;
     cursor: pointer;
@@ -366,8 +361,9 @@
   }
 
   .label-chip.on {
-    background: var(--tone);
-    color: #fff;
+    background: var(--action);
+    border-color: var(--action);
+    color: var(--on-action);
   }
 
   .label-chip input {
@@ -377,7 +373,7 @@
   }
 
   .label-chip:has(input:focus-visible) {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--action);
     outline-offset: 2px;
   }
 

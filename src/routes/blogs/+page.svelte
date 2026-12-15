@@ -274,7 +274,7 @@
     border-radius: 10px;
     background: var(--control);
     border: 1px solid var(--border-strong);
-    color: var(--ink-4);
+    color: var(--on-control);
     transition:
       border-color var(--dur-2) var(--ease-out),
       box-shadow var(--dur-2) var(--ease-out);
@@ -300,7 +300,7 @@
   }
 
   .search input::placeholder {
-    color: var(--ink-4);
+    color: var(--on-control);
   }
 
   .search input::-webkit-search-cancel-button {

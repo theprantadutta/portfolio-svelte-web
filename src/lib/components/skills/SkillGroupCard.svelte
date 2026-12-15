@@ -92,8 +92,8 @@
   }
 
   .skill.daily {
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--control-base);
+    color: var(--on-control);
     font-weight: 600;
   }
 

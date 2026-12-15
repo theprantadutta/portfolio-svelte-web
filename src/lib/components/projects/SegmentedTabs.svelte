@@ -119,7 +119,7 @@
     min-height: 36px;
     padding: 8px 14px;
     border-radius: 9px;
-    color: var(--ink-2);
+    color: var(--on-control);
     white-space: nowrap;
     transition: color var(--dur-3) var(--ease-in-out);
   }

@@ -57,19 +57,16 @@
 </a>
 
 <style>
-  /* Store badges look the same on every site and in both themes: black, with
-     the thin grey border Apple and Google ship on theirs. These are the
-     badges' own colours, not the site's tokens. */
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     height: 48px;
     padding: 0 12px 0 10px;
-    border: 1px solid #a6a6a6;
+    border: 1px solid var(--control-edge);
     border-radius: 10px;
-    background: #000;
-    color: #fff;
+    background: var(--control-base);
+    color: var(--on-control);
     transition:
       transform var(--dur-2) var(--ease-out),
       border-color var(--dur-1) linear;
@@ -113,7 +110,8 @@
   @media (hover: hover) {
     .badge:hover {
       transform: translateY(-1px);
-      border-color: #fff;
+      border-color: var(--on-control);
+      background: var(--control-hover);
     }
   }
 </style>

@@ -240,8 +240,8 @@
     left: 8px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
     font-family: var(--font-mono);
     font-size: 13px;
     translate: 0 -200%;

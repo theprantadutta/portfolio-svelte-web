@@ -193,7 +193,7 @@
     height: 48px;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
-    background: color-mix(in oklch, var(--surface) 78%, transparent);
+    background: var(--control);
     -webkit-backdrop-filter: blur(12px) saturate(1.4);
     backdrop-filter: blur(12px) saturate(1.4);
     color: var(--ink);
@@ -232,8 +232,8 @@
   @media (hover: hover) {
     .edge.shown:hover {
       scale: 1.08;
-      border-color: var(--ink);
-      background: var(--surface);
+      border-color: var(--control-edge);
+      background: var(--control-hover);
     }
 
     .prev:hover :global(svg) {

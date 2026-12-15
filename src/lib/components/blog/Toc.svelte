@@ -174,7 +174,7 @@
      takes over. */
   .list:not(:has(.marker)) .item[aria-current='location'] {
     border-left-color: var(--green);
-    background: var(--surface);
+    background: var(--control-base);
   }
 
   .marker {
@@ -185,7 +185,7 @@
     width: 100%;
     border-left: 2px solid var(--green);
     border-radius: 8px;
-    background: var(--surface);
+    background: var(--control-base);
     pointer-events: none;
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
   }
@@ -207,7 +207,7 @@
   .pill {
     border-radius: 14px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--control-base);
     font-family: var(--font-mono);
     font-size: 13px;
   }
@@ -229,7 +229,7 @@
   .pill summary::after {
     content: '▾';
     margin-left: auto;
-    color: var(--ink-4);
+    color: var(--on-control);
     transition: rotate var(--dur-2) var(--ease-out);
   }
 
@@ -239,7 +239,7 @@
 
   .pill-label {
     flex: none;
-    color: var(--ink-3);
+    color: var(--on-control);
   }
 
   .pill-current {

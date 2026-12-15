@@ -76,14 +76,19 @@
   --glass: rgb(255 254 247 / 78%);
   --glass-edge: rgb(255 255 255 / 90%);
   --glass-rim: rgb(28 69 55 / 12%);
-  --control: rgb(255 255 250 / 72%);
-  --control-edge: rgb(27 75 56 / 28%);
-  --action: #154c39;
-  --action-hover: #0c3829;
-  --on-action: #fffef6;
+  --control-base: #c0e6d3;
+  --control: rgb(192 230 211 / 86%);
+  --control-hover: #a4dbc1;
+  --control-edge: #589b81;
+  --on-control: #154939;
+  --action: #ffab73;
+  --action-end: #ff9164;
+  --action-hover: #ffbd88;
+  --action-edge: #be5d34;
+  --on-action: #492011;
   --surface-muted: #f6f6f2;
   --tile-border: #ecece6;
-  --chip: #f1f1ec;
+  --chip: #e1efe5;
   --border: #e4e4df;
   --border-strong: #dcdcd6;
   --divider: #eeeeea;
@@ -187,14 +192,19 @@
   --glass: rgb(15 28 51 / 75%);
   --glass-edge: rgb(171 206 255 / 20%);
   --glass-rim: rgb(4 10 26 / 22%);
-  --control: rgb(25 43 71 / 80%);
-  --control-edge: rgb(175 206 248 / 34%);
-  --action: #93e6c0;
-  --action-hover: #b5f3d5;
-  --on-action: #092c25;
+  --control-base: #304d80;
+  --control: rgb(48 77 128 / 90%);
+  --control-hover: #3d6099;
+  --control-edge: #7097d2;
+  --on-control: #dbedff;
+  --action: #ffd47b;
+  --action-end: #ffac60;
+  --action-hover: #ffe69b;
+  --action-edge: #ffca76;
+  --on-action: #402510;
   --surface-muted: #1b1d22;
   --tile-border: #22242a;
-  --chip: #1f2127;
+  --chip: #213451;
   --border: #25272e;
   --border-strong: #2a2c33;
   --divider: #22242a;
@@ -251,7 +261,7 @@
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --glass: var(--surface);
-    --control: var(--surface);
+    --control: var(--control-base);
   }
 }
 
@@ -890,9 +900,14 @@ html[data-vt='theme']::view-transition-new(root) {
   }
 
   .btn-primary {
-    background: var(--action);
+    background: linear-gradient(115deg, transparent 12%, var(--action-end))
+      var(--action);
+    border-color: var(--action-edge);
+    font-weight: 600;
     color: var(--on-action);
-    box-shadow: 0 4px 12px -6px rgb(5 39 30 / 42%);
+    box-shadow:
+      inset 0 1px rgb(255 244 198 / 55%),
+      0 5px 14px -7px rgb(153 65 21 / 48%);
   }
 
   .btn-outline {
@@ -900,7 +915,8 @@ html[data-vt='theme']::view-transition-new(root) {
     border-color: var(--control-edge);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    color: var(--ink);
+    color: var(--on-control);
+    font-weight: 500;
   }
 
   .btn .arrow {
@@ -910,7 +926,7 @@ html[data-vt='theme']::view-transition-new(root) {
 
   @media (hover: hover) {
     .btn-primary:hover {
-      background: var(--action-hover);
+      background-color: var(--action-hover);
       transform: translateY(-1px);
     }
 
@@ -919,8 +935,8 @@ html[data-vt='theme']::view-transition-new(root) {
     }
 
     .btn-outline:hover {
-      background: var(--glass);
-      border-color: var(--action);
+      background: var(--control-hover);
+      border-color: var(--on-control);
     }
 
     .btn-outline:hover .arrow-ne {

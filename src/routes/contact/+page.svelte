@@ -162,8 +162,8 @@
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--control-base);
+    color: var(--on-control);
   }
 
   .who {

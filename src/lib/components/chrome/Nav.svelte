@@ -350,7 +350,9 @@
     display: inline-flex;
     padding: 8px 14px;
     border-radius: 8px;
-    background: var(--action);
+    background: linear-gradient(115deg, var(--action), var(--action-end));
+    box-shadow: inset 0 0 0 1px var(--action-edge);
+    font-weight: 600;
     color: var(--on-action);
     white-space: nowrap;
     transition: transform var(--dur-2) var(--ease-out);

@@ -32,8 +32,8 @@
   )
 
   // --- Sticky behaviour (MOTION §5) ----------------------------------------
-  // Transparent at the top; after 24px it gains a blurred backdrop and a
-  // border. Scrolling down past 400px tucks it away; any scroll up brings it
+  // Transparent at the top; after 24px it gains a blurred backdrop.
+  // Scrolling down past 400px tucks it away; any scroll up brings it
   // back. Reads window.scrollY, which Lenis keeps current, so the two never
   // disagree about where the page is.
   let scrolled = $state(false)
@@ -203,7 +203,6 @@
     inset: 0;
     pointer-events: none;
     background: var(--control-base);
-    border-bottom: 1px solid color-mix(in srgb, var(--action) 22%, transparent);
     opacity: 0;
     transition: opacity var(--dur-2) linear;
   }

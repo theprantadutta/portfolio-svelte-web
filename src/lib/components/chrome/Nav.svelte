@@ -31,19 +31,6 @@
     SITE_ROUTES.find((route) => route.id === active)?.label ?? '~/'
   )
 
-  // The navbar stays pinned. Only its backdrop changes as the page scrolls.
-  let scrolled = $state(false)
-
-  onMount(() => {
-    const onScroll = () => {
-      scrolled = window.scrollY > 24
-    }
-
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  })
-
   // --- The sliding underline (MOTION §3) -------------------------------------
   // One bar that springs between the active links. Before hydration each
   // link draws its own underline, so the prerendered page is already right;
@@ -81,7 +68,7 @@
   }
 </script>
 
-<header class="nav enter-down" class:scrolled style:--d="0ms">
+<header class="nav enter-down" style:--d="0ms">
   <div class="container-page row">
     <!-- Left: brand, or a breadcrumb on detail pages -->
     <div class="left">
@@ -164,36 +151,18 @@
     height: 72px;
     font-family: var(--font-mono);
     font-size: 14px;
-  }
-
-  /* The backdrop fades in on its own layer so the bar's text never blurs. */
-  .nav::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+    /* Keep the same contrast over the sky and over scrolling content. */
     background: var(--control-base);
-    opacity: 0;
-    transition: opacity var(--dur-2) linear;
   }
 
-  .nav.scrolled::before {
-    opacity: 1;
-  }
-
-  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .nav::before {
-      background: var(--glass);
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .nav::before {
-      background: var(--control-base);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+  @media (prefers-reduced-transparency: no-preference) {
+    @supports (backdrop-filter: blur(1px)) or
+      (-webkit-backdrop-filter: blur(1px)) {
+      .nav {
+        background: color-mix(in srgb, var(--control-base) 94%, transparent);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
     }
   }
 
@@ -204,14 +173,6 @@
     justify-content: space-between;
     gap: 16px;
     height: 100%;
-    /* At the very top the row sits where the design has it (42px down);
-       once the bar has a background it centres in it. */
-    transform: translateY(6px);
-    transition: transform var(--dur-2) var(--ease-out);
-  }
-
-  .nav.scrolled .row {
-    transform: none;
   }
 
   .left {
@@ -268,7 +229,8 @@
   .link {
     position: relative;
     padding-bottom: 4px;
-    color: var(--ink-3);
+    color: var(--ink-body);
+    font-weight: 500;
     white-space: nowrap;
     transition: color var(--dur-1) linear;
   }
@@ -369,10 +331,6 @@
     .nav {
       height: 64px;
       font-size: 13px;
-    }
-
-    .row {
-      transform: none;
     }
 
     .links,

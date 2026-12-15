@@ -272,7 +272,7 @@
     width: 320px;
     padding: 0 14px;
     border-radius: 10px;
-    background: var(--surface);
+    background: var(--control);
     border: 1px solid var(--border-strong);
     color: var(--ink-4);
     transition:

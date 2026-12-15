@@ -57,7 +57,7 @@
 
 <section
   bind:this={card}
-  class="timeline"
+  class="card timeline"
   data-phase={phase}
   aria-labelledby="experience-title"
   use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
@@ -134,9 +134,6 @@
 <style>
   .timeline {
     padding: 24px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
   }
 
   h2 {

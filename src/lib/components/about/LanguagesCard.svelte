@@ -29,7 +29,7 @@
 
 <section
   bind:this={card}
-  class="side-card"
+  class="card side-card"
   data-phase={phase}
   aria-labelledby="languages-title"
   use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
@@ -70,9 +70,6 @@
     flex-direction: column;
     gap: 12px;
     padding: 20px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
   }
 
   .title {

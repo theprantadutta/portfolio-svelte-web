@@ -142,7 +142,7 @@
     </section>
   {/if}
 
-  <section class="closing" aria-labelledby="closing-title" use:reveal>
+  <section class="card closing" aria-labelledby="closing-title" use:reveal>
     <div class="closing-glow ambient" use:ambient aria-hidden="true"></div>
     <div class="closing-text">
       <p class="closing-command">{home.closing.command}</p>
@@ -332,9 +332,7 @@
     margin-top: 44px;
     padding: 28px 30px;
     overflow: hidden;
-    border: 1px solid var(--border);
     border-radius: 20px;
-    background: var(--surface);
   }
 
   .closing-glow {

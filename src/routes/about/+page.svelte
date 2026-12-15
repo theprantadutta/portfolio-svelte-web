@@ -93,7 +93,7 @@
 
   <aside class="sidebar">
     <section
-      class="side-card enter"
+      class="card side-card enter"
       style:--d="160ms"
       aria-labelledby="about-title"
     >
@@ -125,7 +125,7 @@
     </section>
 
     <section
-      class="side-card enter"
+      class="card side-card enter"
       style:--d="210ms"
       aria-labelledby="releases-title"
     >
@@ -303,9 +303,6 @@
     flex-direction: column;
     gap: 12px;
     padding: 20px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
   }
 
   .title {

@@ -50,13 +50,13 @@
     height: 36px;
     border-radius: 8px;
     border: 1px solid var(--border-strong);
-    background: var(--surface);
+    background: var(--control);
     color: var(--ink);
     transition: border-color var(--dur-1) linear;
   }
 
   .toggle:hover {
-    border-color: var(--ink);
+    border-color: var(--action);
   }
 
   .toggle.block {

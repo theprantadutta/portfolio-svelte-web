@@ -74,7 +74,6 @@
     gap: 14px;
     height: 100%;
     padding: 10px;
-    box-shadow: 0 20px 40px -32px rgb(0 0 0 / 0.3);
     container-type: inline-size;
   }
 

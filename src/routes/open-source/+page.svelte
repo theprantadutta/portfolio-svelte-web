@@ -74,7 +74,7 @@
   </PageHeader>
 
   <section
-    class="banner enter"
+    class="card banner enter"
     style:--d="300ms"
     aria-labelledby="featured-title"
   >
@@ -172,8 +172,7 @@
     padding: 26px 30px;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--surface);
+
     color: var(--ink);
   }
 

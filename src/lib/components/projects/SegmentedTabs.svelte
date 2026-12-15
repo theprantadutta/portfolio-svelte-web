@@ -94,7 +94,7 @@
     padding: 4px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 13px;
   }
@@ -105,7 +105,7 @@
     bottom: 4px;
     left: 0;
     border-radius: 9px;
-    background: var(--ink);
+    background: var(--action);
     visibility: hidden;
     pointer-events: none;
   }
@@ -125,8 +125,8 @@
   }
 
   button[aria-selected='true'] {
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   .sliding button[aria-selected='true'] {

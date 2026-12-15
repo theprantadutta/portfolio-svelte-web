@@ -73,6 +73,14 @@
   --bg-grid: #ececea;
   --grid-opacity: 0.6;
   --surface: #ffffff;
+  --glass: rgb(255 254 247 / 78%);
+  --glass-edge: rgb(255 255 255 / 90%);
+  --glass-rim: rgb(28 69 55 / 12%);
+  --control: rgb(255 255 250 / 72%);
+  --control-edge: rgb(27 75 56 / 28%);
+  --action: #154c39;
+  --action-hover: #0c3829;
+  --on-action: #fffef6;
   --surface-muted: #f6f6f2;
   --tile-border: #ecece6;
   --chip: #f1f1ec;
@@ -85,10 +93,8 @@
   --ink-body: #33352f;
   --ink-2: #55574f;
   --ink-3: #6b6b66;
-  /* The handoff has #9a9a94 here (2.8:1 on white), but it sets hashes, dates
-     and meta in 11–13px type, and the same handoff requires AA. This is the
-     lightest value that clears 4.5:1 on every surface. */
-  --ink-4: #71716b;
+  /* Allow extra contrast for small metadata on translucent cards. */
+  --ink-4: #60635b;
   /* Text on a dark --ink fill (primary buttons, dark cards) */
   --on-ink: #ffffff;
   --on-ink-muted: #9a9a94;
@@ -155,8 +161,9 @@
     var(--purple)
   );
 
-  --shadow-card: 0 20px 40px -30px rgb(0 0 0 / 0.3);
-  --shadow-card-lift: 0 28px 50px -28px rgb(0 0 0 / 0.35);
+  --shadow-card:
+    0 0 0 1px var(--glass-rim), 0 12px 34px -18px rgb(24 58 47 / 28%);
+  --shadow-card-lift: 0 18px 42px -18px rgb(24 58 47 / 35%);
   --shadow-photo: 0 -10px 40px rgb(0 0 0 / 0.2);
 
   --container: 1168px;
@@ -177,6 +184,14 @@
   --bg-grid: #17191d;
   --grid-opacity: 1;
   --surface: #16181d;
+  --glass: rgb(15 28 51 / 75%);
+  --glass-edge: rgb(171 206 255 / 20%);
+  --glass-rim: rgb(4 10 26 / 22%);
+  --control: rgb(25 43 71 / 80%);
+  --control-edge: rgb(175 206 248 / 34%);
+  --action: #93e6c0;
+  --action-hover: #b5f3d5;
+  --on-action: #092c25;
   --surface-muted: #1b1d22;
   --tile-border: #22242a;
   --chip: #1f2127;
@@ -188,9 +203,8 @@
   --ink: #ecedf0;
   --ink-body: #c9cbd1;
   --ink-2: #a2a5ad;
-  --ink-3: #8b8e97;
-  /* Handoff #6b6e77 is 3.5:1 on cards; lightened to clear AA, as above. */
-  --ink-4: #81848d;
+  --ink-3: #acb9cb;
+  --ink-4: #a2afc2;
   --on-ink: #0e0f12;
   --on-ink-muted: #55574f;
 
@@ -229,8 +243,16 @@
 
   --code-bg: #0a0b0d;
 
-  --shadow-card: 0 20px 40px -30px rgb(0 0 0 / 0.8);
-  --shadow-card-lift: 0 28px 50px -28px rgb(0 0 0 / 0.9);
+  --shadow-card:
+    0 0 0 1px var(--glass-rim), 0 16px 38px -18px rgb(1 6 22 / 64%);
+  --shadow-card-lift: 0 20px 44px -16px rgb(1 6 22 / 76%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface);
+    --control: var(--surface);
+  }
 }
 
 @theme {
@@ -725,10 +747,20 @@ html[data-vt='theme']::view-transition-new(root) {
 
   .card {
     position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border-radius: 18px;
     box-shadow: var(--shadow-card);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .card,
+    .btn.btn-outline {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .card-header {
@@ -858,13 +890,16 @@ html[data-vt='theme']::view-transition-new(root) {
   }
 
   .btn-primary {
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
+    box-shadow: 0 4px 12px -6px rgb(5 39 30 / 42%);
   }
 
   .btn-outline {
-    background: var(--surface);
-    border-color: var(--border-strong);
+    background: var(--control);
+    border-color: var(--control-edge);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     color: var(--ink);
   }
 
@@ -875,6 +910,7 @@ html[data-vt='theme']::view-transition-new(root) {
 
   @media (hover: hover) {
     .btn-primary:hover {
+      background: var(--action-hover);
       transform: translateY(-1px);
     }
 
@@ -883,7 +919,8 @@ html[data-vt='theme']::view-transition-new(root) {
     }
 
     .btn-outline:hover {
-      border-color: var(--ink);
+      background: var(--glass);
+      border-color: var(--action);
     }
 
     .btn-outline:hover .arrow-ne {

@@ -248,7 +248,7 @@
       padding: 14px 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--control);
       font-family: var(--font-mono);
       font-size: 12px;
     }

@@ -44,7 +44,6 @@
     gap: 10px;
     height: 100%;
     padding: 20px;
-    box-shadow: 0 20px 40px -32px rgb(0 0 0 / 0.3);
   }
 
   .top {

@@ -21,7 +21,7 @@
       .join(' · ')
 </script>
 
-<section class="group" aria-label="{name} skills">
+<section class="card group" aria-label="{name} skills">
   <div class="head">
     <h2><span class="dot" style:--c="var(--{tone})"></span>{name}</h2>
     <span class="branch">branch: {branch}</span>
@@ -41,9 +41,6 @@
     flex-direction: column;
     gap: 12px;
     padding: 18px 20px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
   }
 
   .head {

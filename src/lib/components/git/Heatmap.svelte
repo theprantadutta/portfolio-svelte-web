@@ -185,7 +185,6 @@
   .heat-card {
     padding: 18px;
     overflow: hidden;
-    box-shadow: 0 20px 40px -28px rgb(0 0 0 / 0.3);
   }
 
   .head {

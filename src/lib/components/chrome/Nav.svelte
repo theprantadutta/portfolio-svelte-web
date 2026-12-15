@@ -350,8 +350,8 @@
     display: inline-flex;
     padding: 8px 14px;
     border-radius: 8px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
     white-space: nowrap;
     transition: transform var(--dur-2) var(--ease-out);
   }
@@ -422,7 +422,7 @@
       padding: 0 14px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--control);
     }
 
     .menu-button {
@@ -432,7 +432,7 @@
       height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--control);
       color: var(--ink);
     }
   }

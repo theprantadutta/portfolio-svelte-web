@@ -68,11 +68,6 @@
     border-radius: 16px;
   }
 
-  /* Flat at rest like the design; .lift supplies the shadow on hover. */
-  .post:not(:hover) {
-    box-shadow: none;
-  }
-
   .thumb {
     position: relative;
     height: 86px;

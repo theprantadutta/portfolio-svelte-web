@@ -244,8 +244,8 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: var(--ink);
-    color: var(--on-ink);
+    background: var(--action);
+    color: var(--on-action);
   }
 
   /* ☰ morphs into ✕: the outer lines rotate in, the middle one fades. */
@@ -306,7 +306,7 @@
     min-height: 46px;
     padding: 13px 14px;
     border-radius: 12px;
-    background: var(--surface);
+    background: var(--control);
     border: 1px solid var(--border-strong);
     font-family: var(--font-mono);
     font-size: 13px;
@@ -395,7 +395,7 @@
     padding: 13px 4px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--control);
   }
 
   @media (min-width: 1024px) {

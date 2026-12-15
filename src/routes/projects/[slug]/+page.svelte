@@ -299,7 +299,7 @@
       </section>
 
       {#if project.impactStats.length}
-        <section class="impact" aria-label="Impact">
+        <section class="card impact" aria-label="Impact">
           <span class="impact-glow" aria-hidden="true"></span>
           <h2>IMPACT</h2>
           <dl>
@@ -431,15 +431,8 @@
     flex-direction: column;
     gap: 14px;
     padding: 22px;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-  }
 
-  :global([data-theme='dark']) .impact {
-    background: var(--surface-muted);
-    border-color: var(--border-strong);
+    color: var(--ink);
   }
 
   .impact-glow {

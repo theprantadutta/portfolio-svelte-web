@@ -205,8 +205,8 @@
     mask-image: linear-gradient(
       to right,
       black,
-      rgb(0 0 0 / 22%) max(12%, 50% - 540px),
-      rgb(0 0 0 / 22%) min(88%, 50% + 540px),
+      rgb(0 0 0 / 22%) max(var(--gutter), 50% - var(--container) / 2),
+      rgb(0 0 0 / 22%) min(100% - var(--gutter), 50% + var(--container) / 2),
       black
     );
   }
@@ -219,10 +219,10 @@
     .landscape {
       background-position: 64% bottom;
       mask-image: linear-gradient(
-        rgb(0 0 0 / 48%),
+        rgb(0 0 0 / 24%),
         rgb(0 0 0 / 18%) 45%,
         rgb(0 0 0 / 25%) 85%,
-        rgb(0 0 0 / 48%)
+        rgb(0 0 0 / 24%)
       );
     }
   }

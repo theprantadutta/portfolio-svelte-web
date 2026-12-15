@@ -193,12 +193,14 @@
     margin-bottom: 12px;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--ink-3);
+    color: var(--ink);
+    font-weight: 500;
   }
 
   .head h2 {
     margin: 0;
     font: inherit;
+    font-weight: 600;
   }
 
   .scroller {
@@ -236,6 +238,7 @@
     width: var(--cell);
     height: var(--cell);
     border-radius: 3px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
     transition: transform var(--dur-1) var(--ease-out);
   }
 
@@ -338,8 +341,9 @@
 
   .stats dt {
     font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-3);
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 500;
   }
 
   @media (max-width: 767px) {
@@ -349,7 +353,8 @@
     }
 
     .head {
-      display: none;
+      font-size: 11px;
+      gap: 8px;
     }
 
     .grid {

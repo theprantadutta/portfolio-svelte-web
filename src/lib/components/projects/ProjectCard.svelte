@@ -61,14 +61,14 @@
     font-family: var(--font-mono);
     font-size: 15px;
     font-weight: 600;
-    color: var(--blue-ink);
+    color: var(--on-control);
   }
 
   .kind {
     flex: none;
     padding: 2px 8px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-edge);
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--ink-3);
@@ -106,12 +106,12 @@
   .status {
     font-family: var(--font-mono);
     font-weight: 600;
-    color: var(--green-ink);
+    color: var(--on-control);
   }
 
   .status {
     font-weight: 400;
-    color: var(--orange-ink);
+    color: var(--ink-2);
   }
 
   .metric-m {

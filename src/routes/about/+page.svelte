@@ -14,12 +14,6 @@
 
   let { data }: { data: PageData } = $props()
 
-  const TONE_INK = {
-    green: 'var(--green-ink)',
-    blue: 'var(--blue-ink)',
-    purple: 'var(--purple-ink)',
-  } as const
-
   const title = 'About | Pranta Dutta'
   const description = `${readme.subtitle}. ${readme.bio} Based in ${profile.location}.`
 </script>
@@ -75,10 +69,8 @@
       <ul class="wins">
         {#each readme.wins as win, i (win.label)}
           <li class="enter" style:--d="{240 + i * 50}ms">
-            <a href={win.href} class="win">
-              <span class="value tabular" style:color={TONE_INK[win.tone]}
-                >{win.value}</span
-              >
+            <a href={win.href} class="card lift win">
+              <span class="value tabular">{win.value}</span>
               <span class="label">{win.label}</span>
             </a>
           </li>
@@ -207,7 +199,7 @@
   .body :global(code) {
     padding: 2px 7px;
     border-radius: 6px;
-    background: var(--chip);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 15px;
     color: var(--ink-body);
@@ -264,22 +256,10 @@
     gap: 4px;
     height: 100%;
     padding: 16px;
-    border-radius: 14px;
-    border: 1px solid var(--tile-border);
-    background: var(--surface-muted);
-    transition:
-      transform var(--dur-3) var(--ease-out),
-      border-color var(--dur-3) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .win:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(in oklch, var(--ink) 20%, var(--tile-border));
-    }
   }
 
   .value {
+    color: var(--on-control);
     font-size: 30px;
     line-height: 1.2;
     font-weight: 700;
@@ -317,7 +297,7 @@
   .count {
     padding: 1px 7px;
     border-radius: 999px;
-    background: var(--chip);
+    background: var(--control);
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 400;
@@ -392,8 +372,8 @@
     padding: 2px 4px;
     text-align: center;
     border-radius: 999px;
-    border: 1px solid var(--green);
-    color: var(--green-ink);
+    border: 1px solid var(--control-edge);
+    color: var(--on-control);
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.3;

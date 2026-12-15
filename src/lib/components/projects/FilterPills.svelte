@@ -100,7 +100,7 @@
     min-height: 38px;
     padding: 9px 14px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-edge);
     background: var(--control);
     color: var(--ink);
     white-space: nowrap;
@@ -126,7 +126,7 @@
   }
 
   .count {
-    opacity: 0.55;
+    opacity: 0.85;
   }
 
   @media (max-width: 767px) {

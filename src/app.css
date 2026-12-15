@@ -932,27 +932,27 @@ html[data-vt='theme']::view-transition-new(root) {
     width: 100%;
     padding: 13px 14px;
     border-radius: 10px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--control-edge);
     background: var(--control);
     color: var(--ink);
     font-size: 15px;
     line-height: 1.4;
-    caret-color: var(--blue);
+    caret-color: var(--action);
     transition:
       border-color var(--dur-2) var(--ease-out),
       box-shadow var(--dur-2) var(--ease-out);
   }
 
   .field::placeholder {
-    color: var(--ink-4);
+    color: var(--ink-2);
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--blue);
+    border-color: var(--action);
     box-shadow:
-      0 0 0 1px var(--blue),
-      0 0 0 5px color-mix(in oklch, var(--blue) 15%, transparent);
+      0 0 0 1px var(--action),
+      0 0 0 5px color-mix(in oklch, var(--action) 15%, transparent);
   }
 
   .skeleton {

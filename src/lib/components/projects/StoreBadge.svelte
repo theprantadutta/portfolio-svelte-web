@@ -65,7 +65,7 @@
     padding: 0 12px 0 10px;
     border: 1px solid var(--control-edge);
     border-radius: 10px;
-    background: var(--control-base);
+    background: var(--control);
     color: var(--on-control);
     transition:
       transform var(--dur-2) var(--ease-out),

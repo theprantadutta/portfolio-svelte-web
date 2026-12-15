@@ -93,7 +93,7 @@
     gap: 4px;
     padding: 4px;
     border-radius: 12px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-edge);
     background: var(--control);
     font-family: var(--font-mono);
     font-size: 13px;

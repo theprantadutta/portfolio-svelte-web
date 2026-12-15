@@ -179,37 +179,11 @@
   }
 
   .hero {
-    position: relative;
     padding-block: 28px clamp(112px, 12vw, 200px);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 520px;
     gap: 48px;
     align-items: end;
-  }
-
-  /* Full bleed, with a soft wash behind the introduction. */
-  .hero::before {
-    --scene: url('/hills-day.webp');
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset: -120px auto -24px 50%;
-    width: 100vw;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(
-        ellipse 50% 56% at 28% 46%,
-        var(--bg) 12%,
-        color-mix(in srgb, var(--bg) 82%, transparent) 48%,
-        transparent 85%
-      ),
-      var(--scene) center bottom / 100% 100% no-repeat;
-    mask-image: linear-gradient(black 85%, transparent);
-  }
-
-  :global([data-theme='dark']) .hero::before {
-    --scene: url('/hills-night.webp');
   }
 
   /* The phones stand behind the heatmap card, so the card sits on top. */
@@ -430,17 +404,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 28px;
       padding-block: 16px 96px;
-    }
-
-    .hero::before {
-      background:
-        linear-gradient(
-          var(--bg) 8%,
-          color-mix(in srgb, var(--bg) 88%, transparent) 44%,
-          transparent 72%
-        ),
-        var(--scene) 64% bottom / cover no-repeat;
-      mask-image: linear-gradient(black 91%, transparent);
     }
 
     .closing {

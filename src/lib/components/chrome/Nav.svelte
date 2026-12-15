@@ -201,16 +201,31 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: color-mix(in oklch, var(--bg) 80%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    pointer-events: none;
+    background: var(--control-base);
+    border-bottom: 1px solid color-mix(in srgb, var(--action) 22%, transparent);
     opacity: 0;
     transition: opacity var(--dur-2) linear;
   }
 
   .nav.scrolled::before {
     opacity: 1;
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nav::before {
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav::before {
+      background: var(--control-base);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .nav.tucked {

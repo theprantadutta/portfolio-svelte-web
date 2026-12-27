@@ -226,7 +226,9 @@
 
   .headline {
     margin: 0;
-    font-size: clamp(40px, 5.2vw, 66px);
+    /* 65px, not more: the second sentence then fits the 600px column on one
+       line. At 66px it missed by a pixel, and wrapped only in some fonts. */
+    font-size: clamp(40px, 5.2vw, 65px);
     line-height: 1;
     letter-spacing: -0.045em;
     font-weight: 700;

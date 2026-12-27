@@ -46,14 +46,19 @@
 
     for (const block of detail.longDescription ?? []) {
       const heading = block.type === 'heading'
+      // The CMS starts these at level 3; under this page's h1 they are h2s.
+      const shown =
+        heading && block.level > 2
+          ? { ...block, level: block.level - 1 }
+          : block
       const sub = heading && block.level > 3
       const current = groups.at(-1)
       const underHeading =
         current?.blocks.length === 1 && current.blocks[0].type === 'heading'
 
       if (!current || (heading && !(sub && underHeading)))
-        groups.push({ blocks: [block], sub })
-      else current.blocks.push(block)
+        groups.push({ blocks: [shown], sub })
+      else current.blocks.push(shown)
     }
 
     return groups
@@ -568,7 +573,7 @@
     border-top: 0;
   }
 
-  .columns :global(h4) {
+  .columns :global(h3) {
     font-size: 16px;
   }
 

@@ -41,11 +41,25 @@
 
 @font-face {
   font-family: 'Geist Fallback';
+  font-weight: 100 500;
   src: local('Arial'), local('ArialMT');
   ascent-override: 95.94%;
   descent-override: 28.16%;
   line-gap-override: 0%;
   size-adjust: 104.76%;
+}
+
+/* Headings need their own: bold Geist against real Arial Bold, measured over
+   the site's headings at 600 and 700. Sharing the regular face set them about
+   5% too narrow, enough to add a line to the home headline on the swap. */
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  ascent-override: 99.3%;
+  descent-override: 29.15%;
+  line-gap-override: 0%;
+  size-adjust: 101.2%;
 }
 
 @font-face {

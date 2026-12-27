@@ -1,6 +1,6 @@
 import type { Action } from 'svelte/action'
 
-import { isBelowFold } from '.'
+import { startsBelowFold, whenInView } from './inview.js'
 
 interface RevealOptions {
   /** Stagger the element's children instead of fading the element itself. */
@@ -16,38 +16,29 @@ interface RevealOptions {
  * already on screen at mount is left alone, so a reveal can never blank out
  * what the reader is looking at, and without JavaScript nothing is armed at
  * all. The keyframes live in app.css under [data-reveal].
- *
- * The observer uses threshold 0 rather than a ratio on purpose: a ratio is
- * measured against the element's own area, so a container many times taller
- * than the viewport could never reach it and would stay hidden.
  */
 export const reveal: Action<HTMLElement, RevealOptions | undefined> = (
   node,
   options
 ) => {
-  if (!isBelowFold(node)) return
+  let stop = startsBelowFold(node, (below) => {
+    if (!below) return
 
-  if (options?.stagger) {
-    node.dataset.stagger = ''
-    Array.from(node.children).forEach((child, i) =>
-      (child as HTMLElement).style.setProperty('--i', String(i))
+    if (options?.stagger) {
+      node.dataset.stagger = ''
+      Array.from(node.children).forEach((child, i) =>
+        (child as HTMLElement).style.setProperty('--i', String(i))
+      )
+    }
+    if (options?.delay) node.style.setProperty('--d', `${options.delay}ms`)
+
+    node.dataset.reveal = 'armed'
+    stop = whenInView(
+      node,
+      () => (node.dataset.reveal = 'in'),
+      '0px 0px -8% 0px'
     )
-  }
-  if (options?.delay) node.style.setProperty('--d', `${options.delay}ms`)
+  })
 
-  node.dataset.reveal = 'armed'
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return
-      node.dataset.reveal = 'in'
-      observer.disconnect()
-    },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0 }
-  )
-  observer.observe(node)
-
-  return {
-    destroy: () => observer.disconnect(),
-  }
+  return { destroy: () => stop() }
 }

@@ -1,9 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-
   import { diffBlocks, type PullRequestView } from '#components/oss/pr.js'
   import CountUp from '#components/ui/CountUp.svelte'
-  import { isBelowFold } from '#lib/motion/index.js'
   import { inview } from '#lib/motion/inview.js'
   import { spotlight } from '#lib/motion/pointer.js'
 
@@ -21,22 +18,20 @@
 
   // The squares fill one by one and the badge pulses once, with the page if
   // the card is on screen at load, otherwise the first time it scrolls in.
-  let card: HTMLElement
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
-  onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-  })
 </script>
 
 <!-- A summary only: the whole card opens the details in a dialog, so a
      card never grows and drags its row with it. -->
 <article
-  bind:this={card}
   class="card lift spotlight pr"
   data-phase={phase}
   style:--n={index}
   use:spotlight
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
+  }}
 >
   <button
     type="button"

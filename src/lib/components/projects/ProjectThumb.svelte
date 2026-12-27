@@ -81,6 +81,10 @@
     background: var(--control-base);
   }
 
+  :global([data-theme='dark']) .thumb {
+    background: var(--surface);
+  }
+
   .wide {
     display: block;
     width: 100%;

@@ -14,23 +14,17 @@
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte'
   import { cubicOut } from 'svelte/easing'
   import { slide } from 'svelte/transition'
 
-  import { isBelowFold, prefersReducedMotion } from '#lib/motion/index.js'
+  import { prefersReducedMotion } from '#lib/motion/index.js'
+  import { monthYear } from '#lib/format.js'
   import { inview } from '#lib/motion/inview.js'
 
   let { entries }: { entries: TimelineEntry[] } = $props()
 
   const month = (value: string) =>
-    value.length === 4
-      ? value
-      : new Date(`${value}-01T00:00:00Z`).toLocaleDateString('en-US', {
-          month: 'short',
-          year: 'numeric',
-          timeZone: 'UTC',
-        })
+    value.length === 4 ? value : monthYear(`${value}-01T00:00:00Z`)
 
   const range = (entry: TimelineEntry) =>
     `${month(entry.start)} — ${entry.end ? month(entry.end) : 'now'}`
@@ -48,19 +42,17 @@
 
   let open = $state<number | null>(null)
 
-  let card: HTMLElement
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
-  onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-  })
 </script>
 
 <section
-  bind:this={card}
   class="card timeline"
   data-phase={phase}
   aria-labelledby="experience-title"
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
+  }}
 >
   <h2 id="experience-title">Experience</h2>
 
@@ -157,7 +149,7 @@
   }
 
   .indie {
-    --lane: var(--control-edge);
+    --lane: var(--lane-quiet);
   }
 
   .contract {

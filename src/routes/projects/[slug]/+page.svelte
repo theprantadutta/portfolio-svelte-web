@@ -14,6 +14,7 @@
   import SegmentedTabs from '#components/projects/SegmentedTabs.svelte'
   import StrapiBlocks from '#components/StrapiBlocks.svelte'
   import WordReveal from '#components/ui/WordReveal.svelte'
+  import { monthYear } from '#lib/format.js'
   import { languageColor } from '#lib/projects.js'
   import { SITE_URL } from '#lib/site.js'
   import type {
@@ -113,13 +114,7 @@
   }
 
   const month = (iso: string | null) =>
-    iso
-      ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
-          month: 'short',
-          year: 'numeric',
-          timeZone: 'UTC',
-        })
-      : null
+    iso ? monthYear(`${iso}T00:00:00Z`) : null
 
   // Some CMS entries end before they start; those show only the start.
   const span = $derived.by(() => {

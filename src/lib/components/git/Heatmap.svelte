@@ -7,7 +7,7 @@
     type Activity,
     type ContributionDay,
   } from '#lib/github.js'
-  import { isBelowFold } from '#lib/motion/index.js'
+  import { grouped } from '#lib/format.js'
   import { ambient } from '#lib/motion/ambient.js'
   import { inview } from '#lib/motion/inview.js'
 
@@ -25,13 +25,36 @@
   let live = $state<Activity | null>(null)
   const current = $derived(live ?? activity)
 
-  /** Every week padded to seven cells; future days in the last week are blank. */
-  const weeks = $derived(
-    current.weeks.slice(-ACTIVITY_WEEKS).map((week) => {
-      const cells: (ContributionDay | null)[] = [...week]
-      while (cells.length < 7) cells.push(null)
-      return cells
-    })
+  const cell = (
+    day: ContributionDay | undefined,
+    row: number,
+    week: ContributionDay[],
+    weekTotal: number
+  ) =>
+    day
+      ? `<span class="cell" style="background:var(--heat-${Number(day.level)})" data-date="${isoDay(day.date)}" data-count="${Number(day.count)}" data-week="${isoDay(week[0].date)}" data-week-total="${weekTotal}" data-row="${row}"></span>`
+      : '<span class="cell empty"></span>'
+
+  const isoDay = (date: string) => date.replace(/[^\d-]/g, '')
+
+  /**
+   * The squares as one piece of markup: a column per week, seven cells each,
+   * future days in the last week blank. As components they were 182 elements
+   * with six attributes apiece for hydration to walk on every load, for
+   * something nobody interacts with cell by cell; the tooltip listens on the
+   * grid. Every value is a number or reduced to digits and dashes.
+   */
+  const squares = $derived(
+    current.weeks
+      .slice(-ACTIVITY_WEEKS)
+      .map((week, col) => {
+        const total = week.reduce((sum, day) => sum + Number(day.count), 0)
+        const cells = Array.from({ length: 7 }, (_, row) =>
+          cell(week[row], row, week, total)
+        )
+        return `<div class="col" style="--col:${col}">${cells.join('')}</div>`
+      })
+      .join('')
   )
 
   const fmt = (iso: string, options: Intl.DateTimeFormatOptions) =>
@@ -84,25 +107,24 @@
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
 
   onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-
-    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
     fetch('/api/github/activity')
       .then((response) => (response.ok ? response.json() : null))
       .then((fresh: Activity | null) => {
         if (
-          !cancelled &&
-          fresh?.weeks?.length &&
-          fresh.fetchedAt > activity.fetchedAt
-        ) {
-          live = fresh
-        }
+          !fresh?.weeks?.length ||
+          fresh.fetchedAt <= activity.fetchedAt ||
+          JSON.stringify(fresh.weeks) === JSON.stringify(activity.weeks)
+        )
+          return
+        // New squares would replay the fill, so wait for it to have finished.
+        timer = setTimeout(() => (live = fresh), 2000)
       })
       .catch(() => {
         // The build's copy is already on screen.
       })
     return () => {
-      cancelled = true
+      clearTimeout(timer)
     }
   })
 </script>
@@ -111,9 +133,13 @@
   bind:this={card}
   class="card heat-card enter-x"
   data-state={phase}
+  class:refreshed={live}
   style:--d="{delay}ms"
   aria-labelledby="activity-title"
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
+  }}
 >
   <div class="head">
     <h2 id="activity-title">activity · last {ACTIVITY_WEEKS} weeks</h2>
@@ -124,35 +150,14 @@
     <div
       class="grid"
       role="img"
-      aria-label="{current.total.toLocaleString(
-        'en-US'
+      aria-label="{grouped(
+        current.total
       )} contributions on GitHub in the last {ACTIVITY_WEEKS} weeks"
       onpointerover={onPointerOver}
       onpointerleave={() => (tip = null)}
     >
-      {#each weeks as week, col (col)}
-        {@const weekTotal = week.reduce(
-          (sum, day) => sum + (day?.count ?? 0),
-          0
-        )}
-        <div class="col" style:--col={col}>
-          {#each week as day, row (row)}
-            {#if day}
-              <span
-                class="cell"
-                style:background="var(--heat-{day.level})"
-                data-date={day.date}
-                data-count={day.count}
-                data-week={week[0]?.date}
-                data-week-total={weekTotal}
-                data-row={row}
-              ></span>
-            {:else}
-              <span class="cell empty"></span>
-            {/if}
-          {/each}
-        </div>
-      {/each}
+      <!-- eslint-disable-next-line svelte/no-at-html-tags -- built above from numbers and dates only -->
+      {@html squares}
     </div>
   </div>
 
@@ -219,7 +224,7 @@
     width: max-content;
   }
 
-  .col {
+  .grid :global(.col) {
     display: grid;
     grid-template-rows: repeat(7, var(--cell));
     gap: var(--gap);
@@ -229,12 +234,12 @@
 
   /* Hovering a column dims the others to half (MOTION §4 "Heatmap"). */
   @media (hover: hover) {
-    .grid:has(.col:hover) .col:not(:hover) {
+    .grid:has(:global(.col:hover)) :global(.col:not(:hover)) {
       opacity: 0.5;
     }
   }
 
-  .cell {
+  .grid :global(.cell) {
     width: var(--cell);
     height: var(--cell);
     border-radius: 3px;
@@ -242,12 +247,12 @@
     transition: transform var(--dur-1) var(--ease-out);
   }
 
-  .cell.empty {
+  .grid :global(.cell.empty) {
     visibility: hidden;
   }
 
   @media (hover: hover) {
-    .cell:not(.empty):hover {
+    .grid :global(.cell:not(.empty):hover) {
       transform: scale(1.25);
     }
   }
@@ -257,22 +262,29 @@
      of 182, which was a measurable share of the home page's main-thread time
      on phones. `backwards` (not `both`) so a finished entrance never
      overrides the hover dimming above. */
-  :global(html[data-js]:not([data-ready])) .col {
+  :global(html[data-js]:not([data-ready])) .grid :global(.col) {
     opacity: 0;
   }
 
-  :global(html[data-ready]) .heat-card:not([data-state='armed']) .col {
+  :global(html[data-ready])
+    .heat-card:not([data-state='armed'])
+    .grid
+    :global(.col) {
     animation: cell-in 300ms var(--ease-out)
       calc(var(--d) + 120ms + var(--col) * 12ms) backwards;
   }
 
-  .heat-card[data-state='armed'] .col {
+  .heat-card[data-state='armed'] .grid :global(.col) {
     opacity: 0;
   }
 
-  .heat-card[data-state='play'] .col {
+  .heat-card[data-state='play'] .grid :global(.col) {
     animation: cell-in 300ms var(--ease-out) calc(var(--col) * 12ms) backwards;
     --d: 0ms;
+  }
+
+  .refreshed .grid :global(.col) {
+    animation: none !important;
   }
 
   .tip {
@@ -362,7 +374,7 @@
       --gap: 3px;
     }
 
-    .cell {
+    .grid :global(.cell) {
       border-radius: 2px;
     }
 

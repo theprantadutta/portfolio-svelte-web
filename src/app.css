@@ -81,7 +81,9 @@
   --control-base: #d5e3de;
   --control: color-mix(in srgb, var(--action) 8%, transparent);
   --control-hover: #cadfd8;
-  --control-edge: rgb(27 77 68 / 40%);
+  --control-edge: rgb(27 77 68 / 20%);
+  /* The faintest branch in the commit graphs, which has to read as a line. */
+  --lane-quiet: rgb(27 77 68 / 40%);
   --on-control: #1c463e;
   --action: #235e54;
   --action-hover: #184a42;
@@ -91,8 +93,10 @@
   --chip: #e1efe5;
   --border: #e4e4df;
   --border-strong: #dcdcd6;
-  --divider: color-mix(in srgb, var(--ink) 28%, transparent);
-  --row-divider: color-mix(in srgb, var(--ink) 19%, transparent);
+  /* Outlines of cards and sections, and the rules between rows. Quiet on
+     purpose: they should separate things without being seen first. */
+  --divider: color-mix(in srgb, var(--ink) 11%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 7%, transparent);
 
   --ink: #15171c;
   --ink-body: #33352f;
@@ -179,24 +183,29 @@
   --bg-grid: #17191d;
   --grid-opacity: 1;
   --surface: #16181d;
-  --glass: rgb(12 28 36 / 80%);
-  --card-fill: rgb(23 35 43 / 94%);
-  --panel: rgb(20 31 39 / 97%);
-  --control-base: #233b40;
-  --control: color-mix(in srgb, var(--action) 8%, transparent);
-  --control-hover: #29474b;
-  --control-edge: rgb(168 210 201 / 42%);
+  /* Surfaces are the page's own colour, so only their border shows. They
+     still cover the painting, which is brighter near the margins. */
+  --glass: rgb(14 15 18 / 84%);
+  --card-fill: rgb(14 15 18 / 86%);
+  /* No box behind long text on dark: any fill reads as a flat block cut out
+     of the night scene. The painting is dimmed instead (+layout.svelte). */
+  --panel: transparent;
+  --control-base: #26292f;
+  --control: color-mix(in srgb, var(--ink) 7%, transparent);
+  --control-hover: #31343b;
+  --control-edge: rgb(168 210 201 / 16%);
+  --lane-quiet: rgb(168 210 201 / 42%);
   --on-control: #cee4df;
   --action: #9dcec2;
   --action-hover: #b8e0d6;
   --on-action: #102d2c;
   --surface-muted: #1b1d22;
   --tile-border: #22242a;
-  --chip: #213337;
-  --border: #25272e;
-  --border-strong: #2a2c33;
-  --divider: color-mix(in srgb, var(--ink) 28%, transparent);
-  --row-divider: color-mix(in srgb, var(--ink) 19%, transparent);
+  --chip: #26292f;
+  --border: #1e2025;
+  --border-strong: #26282e;
+  --divider: color-mix(in srgb, var(--ink) 9%, transparent);
+  --row-divider: color-mix(in srgb, var(--ink) 6%, transparent);
 
   --ink: #ecedf0;
   --ink-body: #c9cbd1;
@@ -227,7 +236,7 @@
   --glow-blue: var(--glow-green);
   --glow-orange: var(--glow-green);
 
-  --heat-0: #34474e;
+  --heat-0: #33363d;
   --heat-1: #356d60;
   --heat-2: #42967d;
   --heat-3: #72c8a7;
@@ -554,6 +563,20 @@ html[data-ready] .type-on {
   opacity: 0;
 }
 
+/* Sections that start below the fold. The browser skips laying them out until
+   the reader gets near, which on a phone is most of the page's load work. The
+   height is a guess until then, and remembered after. Skipping also clips
+   what hangs outside the box, so leave room for lifted cards and shadows.
+   Narrow screens only: a tall desktop window can show these at load, and
+   swapping the guess for the real height there would shift the page. */
+@media (max-width: 1023px) {
+  .defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+    overflow-clip-margin: 40px;
+  }
+}
+
 [data-reveal='armed'][data-stagger] {
   opacity: 1;
 }
@@ -758,6 +781,10 @@ html[data-vt='theme']::view-transition-new(root) {
     border: 1px solid var(--divider);
     border-radius: 18px;
     background: var(--panel);
+  }
+
+  [data-theme='dark'] .card.sheet {
+    border-color: transparent;
   }
 
   /* A section that is only a rule across the top has no corners: a radius

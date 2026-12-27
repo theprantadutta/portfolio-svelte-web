@@ -203,7 +203,8 @@
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background: url('/hills-day.webp') center bottom / cover no-repeat;
+    background: url('../lib/assets/hills-day.webp') center bottom / cover
+      no-repeat;
     /* Let the painting show most clearly in the margins around the text. */
     mask-image: linear-gradient(
       to right,
@@ -220,7 +221,9 @@
     /* Lit huts stand out on dark, so this stays fainter than in light. */
     --behind-text: 7%;
 
-    background-image: url('/hills-night.webp');
+    background-image: url('../lib/assets/hills-night.webp');
+    /* Calm enough for text to sit straight on the page, without a box. */
+    filter: saturate(0.45) brightness(0.75);
   }
 
   /* On dark, a fade that ends at the text column reads as a hard line, so it

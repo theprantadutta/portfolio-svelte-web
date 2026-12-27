@@ -7,6 +7,7 @@
   import Toc from '#components/blog/Toc.svelte'
   import DevToImage from '#components/DevToImage.svelte'
   import Avatar from '#components/ui/Avatar.svelte'
+  import { grouped } from '#lib/format.js'
   import { SITE_URL } from '#lib/site.js'
   import type { PageData } from './$types'
 
@@ -153,7 +154,7 @@
         <Reactions {reactions} variant="card" />
         <section class="card commit" aria-labelledby="commit-title">
           <h2 id="commit-title" class="label">COMMIT</h2>
-          <p>{post.hash} · +{post.words.toLocaleString('en-US')} words</p>
+          <p>{post.hash} · +{grouped(post.words)} words</p>
           <p>edited <time datetime={post.editedAt}>{edited}</time></p>
           <a class="source" href={post.url} target="_blank" rel="noopener"
             >view source ↗</a

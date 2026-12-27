@@ -1,5 +1,6 @@
 import { allPullRequests } from '#lib/data/open-source.js'
 import { getAllArticles } from '#lib/devto.js'
+import { fullDate } from '#lib/format.js'
 import { projectKind } from '#lib/projects.js'
 import { getAllProjects } from '#lib/server/strapi.js'
 import type { SiteIndex } from '#lib/site-index.svelte.js'
@@ -8,14 +9,6 @@ import type { RequestHandler } from './$types'
 // Written out as a static file at build time from the same sources as the
 // pages, so the palette can never offer a page that was not built.
 export const prerender = true
-
-const shortDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
 
 export const GET: RequestHandler = async ({ fetch }) => {
   const [projects, articles] = await Promise.all([
@@ -33,7 +26,7 @@ export const GET: RequestHandler = async ({ fetch }) => {
     posts: articles.map((article) => ({
       slug: article.slug,
       title: article.title,
-      date: shortDate(article.published_at),
+      date: fullDate(article.published_at),
       minutes: article.reading_time_minutes,
     })),
     counts: {

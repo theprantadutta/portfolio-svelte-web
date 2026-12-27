@@ -271,7 +271,9 @@ literal colour that a token already covers.
 
 The landscape sits behind everything, so surfaces are translucent tokens:
 `--card-fill` for link cards (`.card.lift`), `--panel` for long text and forms
-(`.card.sheet`). Any other `.card` is only a rule across the top. The nav's
+(`.card.sheet`). On dark, `--panel` is transparent and the painting is dimmed
+instead: every fill tried there read as a block cut out of the scene. Any other
+`.card` is only a rule across the top. The nav's
 blur must stay on `.nav` itself: on its `::before` it does not render.
 
 Tailwind runs as a **Vite plugin** (`@tailwindcss/vite`), not through PostCSS.

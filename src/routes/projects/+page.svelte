@@ -168,7 +168,7 @@
 
     {#if filter === 'All'}
       {#if selected.length}
-        <section aria-labelledby="selected-title">
+        <section class="defer" aria-labelledby="selected-title">
           <h2 id="selected-title" class="group-title">
             <span aria-hidden="true">$</span> ls --best
           </h2>
@@ -180,7 +180,7 @@
         </section>
       {/if}
       {#each groups as group (group.name)}
-        <section aria-labelledby="group-{group.name}">
+        <section class="defer" aria-labelledby="group-{group.name}">
           <h2 id="group-{group.name}" class="group-title">
             <span aria-hidden="true">$</span> ls {group.name}/
             <span class="pill">{group.projects.length}</span>

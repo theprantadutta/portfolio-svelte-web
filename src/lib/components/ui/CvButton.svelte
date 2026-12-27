@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Check from '@lucide/svelte/icons/check'
+
   import { CV_DOWNLOAD_FILENAME, CV_PATH } from '#lib/constants/selectors.js'
   import { prefersReducedMotion } from '#lib/motion/index.js'
 
@@ -37,7 +39,9 @@
     <span class="arrow">↓</span>
     {label}
   </span>
-  <span class="done" aria-hidden={phase !== 'done'}>✓ saved</span>
+  <span class="done" aria-hidden={phase !== 'done'}>
+    <Check size={14} strokeWidth={3} /> saved
+  </span>
   <span class="progress" aria-hidden="true"></span>
 </a>
 

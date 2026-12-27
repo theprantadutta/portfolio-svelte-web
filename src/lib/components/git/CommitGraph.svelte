@@ -8,17 +8,16 @@
   export const LANE_COLOR: Record<Lane, string> = {
     main: 'var(--action)',
     oss: 'var(--ink-3)',
-    writing: 'var(--control-edge)',
+    writing: 'var(--lane-quiet)',
   }
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte'
   import { cubicOut } from 'svelte/easing'
   import { slide } from 'svelte/transition'
 
   import { LANES } from '#lib/data/commits.js'
-  import { isBelowFold, prefersReducedMotion } from '#lib/motion/index.js'
+  import { prefersReducedMotion } from '#lib/motion/index.js'
   import { inview } from '#lib/motion/inview.js'
 
   interface Props {
@@ -49,21 +48,17 @@
 
   // Plays with the page-load choreography when on screen (CSS, gated on
   // data-ready); re-armed to play on scroll when it starts below the fold.
-  let card: HTMLElement
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
-  onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-  })
 </script>
 
 <section
-  bind:this={card}
   class="card graph"
   data-state={phase}
   style:--base="{phase === 'play' ? 0 : delay}ms"
   aria-label="Career as a git log"
   use:inview={{
-    enter: () => phase === 'armed' && (phase = 'play'),
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
     // Starts just before it scrolls in, so the rows are never seen empty.
     rootMargin: '0px 0px 15% 0px',
   }}

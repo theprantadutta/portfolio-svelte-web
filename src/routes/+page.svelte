@@ -106,7 +106,7 @@
   </div>
 
   {#if data.featuredProjects.length}
-    <section class="more" aria-labelledby="work-title">
+    <section class="more defer" aria-labelledby="work-title">
       <header class="more-head" use:reveal>
         <h2 id="work-title" class="more-title">
           <span aria-hidden="true">$</span> ls projects --featured
@@ -124,7 +124,7 @@
   {/if}
 
   {#if data.latestPosts.length}
-    <section class="more" aria-labelledby="writing-title">
+    <section class="more defer" aria-labelledby="writing-title">
       <header class="more-head" use:reveal>
         <h2 id="writing-title" class="more-title">
           <span aria-hidden="true">$</span> ls posts --latest
@@ -141,7 +141,11 @@
     </section>
   {/if}
 
-  <section class="card closing" aria-labelledby="closing-title" use:reveal>
+  <section
+    class="card closing defer"
+    aria-labelledby="closing-title"
+    use:reveal
+  >
     <div class="closing-text">
       <p class="closing-command">{home.closing.command}</p>
       <h2 id="closing-title">{home.closing.title}</h2>

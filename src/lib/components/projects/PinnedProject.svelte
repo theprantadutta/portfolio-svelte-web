@@ -104,7 +104,7 @@
         open case study <span class="arrow">→</span>
       </a>
       {#if project.screenshots.length}
-        <a class="btn btn-outline" href="/projects/{project.slug}?tab=screens"
+        <a class="btn btn-outline" href="/projects/{project.slug}#screens"
           >screenshots</a
         >
       {/if}
@@ -205,7 +205,7 @@
   .desc {
     margin: 0;
     max-width: 520px;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--ink-2);
   }
@@ -303,37 +303,47 @@
   }
 
   /* Framed showcase: the feature graphic on the left of a plain card, at
-     its own shape, with the text beside it. */
+     its own shape, with the text beside it. Both sides start and end on the
+     same lines: the post grows to meet the end of the text. */
   .pinned.framed {
+    --pad: 26px;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       'frame body'
       'post body';
-    align-items: center;
+    gap: 16px 36px;
+    padding: var(--pad);
+    overflow: visible;
+  }
+
+  /* No box on dark, so nothing to inset from: line up with the page. */
+  :global([data-theme='dark']) .pinned.framed {
+    --pad: 0px;
+    border-width: 0;
   }
 
   .framed .body {
     grid-area: body;
+    padding: 0;
   }
 
   .frame {
     grid-area: frame;
-    padding: 26px 0 26px 26px;
-  }
-
-  /* With a post below it, the pair centres against the text as one block. */
-  .frame:has(+ .post) {
-    align-self: end;
-    padding-bottom: 0;
   }
 
   /* Above the stretched title link, like the buttons. */
   .post {
     grid-area: post;
-    align-self: start;
     position: relative;
     z-index: 2;
-    padding: 18px 0 26px 26px;
+  }
+
+  @media (min-width: 1024px) {
+    .post :global(.card) {
+      grid-template-columns: 232px minmax(0, 1fr);
+      height: 100%;
+    }
   }
 
   .graphic {
@@ -369,15 +379,8 @@
     /* Tablets and phones: the graphic stacks on top at full width. */
     .pinned.framed {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
       grid-template-areas: 'frame' 'body' 'post';
-    }
-
-    .frame {
-      padding: 22px 22px 0;
-    }
-
-    .post {
-      padding: 0 22px 22px;
     }
   }
 
@@ -397,12 +400,8 @@
       top: 18px;
     }
 
-    .frame {
-      padding: 14px 14px 0;
-    }
-
-    .post {
-      padding: 0 14px 14px;
+    .pinned.framed {
+      --pad: 14px;
     }
 
     .graphic {

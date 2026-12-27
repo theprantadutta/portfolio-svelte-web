@@ -91,9 +91,8 @@ Blog reactions and the heatmap are the only things that change without one.
   different branches of the layout. Only ever written in the browser.
 - **Site index** (`site-index.svelte.ts`): `/search.json` (every project and
   post, plus counts), loaded at idle and shared by the palette and the menu.
-- **URL state**: `?type=` (projects filter), `?tab=` (project page tab) and
-  `?q=` (blog search) are written with a shallow `goto` and read only in the
-  browser (see "Query strings on prerendered pages").
+- **URL state**: `?type=` (projects filter) and `?q=` (blog search) are
+  written with a shallow `goto` and read only in the browser (see "Query strings on prerendered pages").
 
 ### Data Layer
 
@@ -420,9 +419,9 @@ Two things about this route are load-bearing:
 
 ### Query strings on prerendered pages
 
-`/projects?type=`, `/projects/[slug]?tab=` and `/blogs?q=` are all handled in
-the browser against data baked into the page, so each page stays one static
-file. `page.url.searchParams` **throws during prerendering** — a static file
+`/projects?type=` and `/blogs?q=` are both handled in the browser against data
+baked into the page, so each page stays one static file.
+`page.url.searchParams` **throws during prerendering** — a static file
 cannot depend on a query string — so the value is read in `onMount` (or behind
 `browser`) and written back with `goto(url, { shallow: true, replace: true,
 state: page.state })`. Without `shallow` it would be a real navigation that
@@ -551,7 +550,7 @@ its archive the two will collide and only one can be up at a time.
 - Navigation uses plain `<a href>`. SvelteKit intercepts same-origin anchors
   for client-side routing automatically, so there is never a reason to call
   `goto()` from an `onclick` on a link — that produces markup no keyboard user
-  or crawler can use. Filters, tabs and search are buttons and inputs, not
+  or crawler can use. Filters and search are buttons and inputs, not
   links, so they update the query string with a shallow `goto`.
 - **Every link that leaves the site opens in a new tab**
   (`target="_blank" rel="noopener noreferrer"`), Pranta's rule. That includes

@@ -2,11 +2,17 @@
   import type { ChangelogRow } from '#lib/projects.js'
   import { reveal } from '#lib/motion/reveal.js'
 
-  let { rows }: { rows: ChangelogRow[] } = $props()
+  interface Props {
+    rows: ChangelogRow[]
+    /** In a narrow column: no hashes, so messages get the width. */
+    compact?: boolean
+  }
+
+  let { rows, compact = false }: Props = $props()
 </script>
 
 <!-- `git log --oneline` for one project (README §04). -->
-<section class="card changelog" aria-label="Changelog">
+<section class="card changelog" class:compact aria-label="Changelog">
   <div class="card-header">changelog · git log --oneline</div>
   <ol use:reveal={{ stagger: true }}>
     {#each rows as row (row.hash)}
@@ -107,6 +113,15 @@
   .type {
     color: var(--on-control);
     font-family: var(--font-mono);
+  }
+
+  .compact li {
+    grid-template-columns: 22px minmax(0, 1fr) 44px;
+    padding: 0 8px;
+  }
+
+  .compact .hash {
+    display: none;
   }
 
   @media (max-width: 767px) {

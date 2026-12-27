@@ -1,17 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { goto } from '$app/navigation'
-  import { page } from '$app/state'
   import PageGlow from '#components/chrome/PageGlow.svelte'
   import PostCard from '#components/blog/PostCard.svelte'
   import Changelog from '#components/projects/Changelog.svelte'
   import FeatureGraphic from '#components/projects/FeatureGraphic.svelte'
   import Gallery from '#components/projects/Gallery.svelte'
   import Screens from '#components/projects/Screens.svelte'
+  import ScreenshotViewer from '#components/projects/ScreenshotViewer.svelte'
   import StoreBadge, {
     type StoreKind,
   } from '#components/projects/StoreBadge.svelte'
-  import SegmentedTabs from '#components/projects/SegmentedTabs.svelte'
   import StrapiBlocks from '#components/StrapiBlocks.svelte'
   import WordReveal from '#components/ui/WordReveal.svelte'
   import { monthYear } from '#lib/format.js'
@@ -28,46 +26,56 @@
   const project = $derived(data.project)
   const detail = $derived(data.detail)
 
-  type Tab = 'overview' | 'screens' | 'stack' | 'changelog'
-
-  const TAB_IDS: Tab[] = ['overview', 'screens', 'stack', 'changelog']
-
-  const tabs = $derived([
-    { id: 'overview' as const, label: 'overview' },
-    {
-      id: 'screens' as const,
-      label: `screens ${project.screenshots.length + detail.videos.length}`,
-    },
-    { id: 'stack' as const, label: 'stack' },
-    { id: 'changelog' as const, label: 'changelog' },
-  ])
-
-  let tab = $state<Tab>('overview')
-
-  // `?tab=` only exists in the browser; prerendering cannot read it.
+  // The page used to be split into tabs; links to `?tab=` still land on the
+  // section that tab became. It only exists in the browser.
   onMount(() => {
-    const wanted = new URL(location.href).searchParams.get('tab') as Tab | null
+    const wanted = new URL(location.href).searchParams.get('tab')
 
-    if (wanted && TAB_IDS.includes(wanted)) tab = wanted
+    if (wanted) document.getElementById(wanted)?.scrollIntoView()
   })
 
-  // A new project (client-side navigation between projects) starts on overview.
-  $effect(() => {
-    void project.slug
+  /**
+   * The long description, split at its section headings. The first section
+   * introduces the project and leads; the rest are short, and flow into
+   * columns. Sub-headings split too, so one long section can fill several
+   * columns; the first stays with its section's heading.
+   */
+  const sections = $derived.by(() => {
+    type Blocks = NonNullable<typeof detail.longDescription>
+    const groups: { blocks: Blocks; sub: boolean }[] = []
 
-    if (!new URL(location.href).searchParams.get('tab')) tab = 'overview'
+    for (const block of detail.longDescription ?? []) {
+      const heading = block.type === 'heading'
+      const sub = heading && block.level > 3
+      const current = groups.at(-1)
+      const underHeading =
+        current?.blocks.length === 1 && current.blocks[0].type === 'heading'
+
+      if (!current || (heading && !(sub && underHeading)))
+        groups.push({ blocks: [block], sub })
+      else current.blocks.push(block)
+    }
+
+    return groups
   })
+  const lead = $derived(sections[0])
+  const rest = $derived(sections.slice(1))
 
-  const choose = (next: Tab) => {
-    tab = next
+  // One screenshot does not make a strip: it joins the columns, unless it is
+  // already the picture at the top.
+  const hasStrip = $derived(
+    project.screenshots.length > 1 || detail.videos.length > 0
+  )
+  const singleShot = $derived(
+    !hasStrip && project.featureGraphic ? project.screenshots[0] : undefined
+  )
+  let viewer = $state<ScreenshotViewer>()
 
-    const url = new URL(page.url.href)
-
-    if (next === 'overview') url.searchParams.delete('tab')
-    else url.searchParams.set('tab', next)
-
-    goto(url, { shallow: true, replace: true, state: page.state })
-  }
+  // The space beside the introduction goes to the story, or else to the
+  // changelog, which is then only a row or two.
+  const logBeside = $derived(
+    !data.post && data.changelog.length > 0 && data.changelog.length <= 4
+  )
 
   const STATUS = {
     live: 'live in production',
@@ -163,8 +171,8 @@
 />
 
 <div class="container-page page">
-  <header class="head">
-    <div class="titles">
+  <header class="hero">
+    <div class="intro">
       <div class="badges enter" style:--d="60ms">
         <span
           class="pill"
@@ -179,186 +187,200 @@
       >
         <WordReveal text={project.title} delay={120} />
       </h1>
+      <p class="about enter" style:--d="240ms">{project.description}</p>
+
+      {#if project.impactStats.length}
+        <dl class="impact enter" style:--d="300ms" aria-label="Impact">
+          {#each project.impactStats as stat (stat.id)}
+            <div>
+              <dt>{stat.label}</dt>
+              <dd class:good={stat.highlight}>{stat.value}</dd>
+            </div>
+          {/each}
+        </dl>
+      {/if}
+
+      {#if links.length}
+        <ul class="links enter" style:--d="360ms">
+          {#each links as link (link.href)}
+            <li><StoreBadge kind={link.kind} href={link.href} /></li>
+          {/each}
+        </ul>
+      {/if}
     </div>
-    <div class="enter" style:--d="300ms">
-      <SegmentedTabs {tabs} value={tab} idPrefix="project" onchange={choose} />
+
+    <div class="showcase enter" style:--d="300ms">
+      {#if project.featureGraphic}
+        <FeatureGraphic
+          slug={project.slug}
+          title={project.title}
+          image={project.featureGraphic}
+        />
+      {:else}
+        <Gallery
+          slug={project.slug}
+          title={project.title}
+          screenshots={project.screenshots}
+        />
+      {/if}
+
+      <section id="stack" class="anchor" aria-label="Facts and stack">
+        <dl class="facts">
+          <div>
+            <dt>role</dt>
+            <dd>{ROLE[detail.developerRole]}</dd>
+          </div>
+          <div>
+            <dt>platform</dt>
+            <dd>{PLATFORM[detail.platformType]}</dd>
+          </div>
+          <div>
+            <dt>timeline</dt>
+            <dd>{span}</dd>
+          </div>
+          <div>
+            <dt>complexity</dt>
+            <dd>
+              <div
+                class="meter"
+                role="meter"
+                aria-valuemin="1"
+                aria-valuemax="5"
+                aria-valuenow={detail.complexity}
+                aria-label="Complexity {detail.complexity} out of 5"
+              >
+                {#each [1, 2, 3, 4, 5] as n (n)}
+                  <span class:on={n <= detail.complexity} style:--i={n}></span>
+                {/each}
+              </div>
+            </dd>
+          </div>
+        </dl>
+        <ul class="chips" aria-label="Stack">
+          {#each project.languages as language (language)}
+            <li class="chip lang">
+              <i class="dot" style:--c={languageColor(language)}></i>{language}
+            </li>
+          {/each}
+          {#each project.stack as tag (tag)}<li class="chip">{tag}</li>{/each}
+        </ul>
+        {#if detail.features.length}
+          <p class="qualities">
+            {detail.features.map((feature) => FEATURE[feature]).join(' · ')}
+          </p>
+        {/if}
+      </section>
     </div>
   </header>
 
-  <div class="layout">
-    <div
-      class="main enter"
-      style:--d="360ms"
-      id="project-panel"
-      role="tabpanel"
-      aria-labelledby="project-tab-{tab}"
-    >
-      {#if tab === 'overview'}
-        {#if project.featureGraphic}
-          <FeatureGraphic
-            slug={project.slug}
-            title={project.title}
-            image={project.featureGraphic}
-          />
-        {:else}
-          <Gallery
-            slug={project.slug}
-            title={project.title}
-            screenshots={project.screenshots}
-          />
-        {/if}
-
-        {#if detail.longDescription?.length}
-          <article class="card sheet readme">
-            <div class="card-header">
-              <span aria-hidden="true">☰</span> <b>README.md</b>
-            </div>
-            <div class="prose">
-              <StrapiBlocks content={detail.longDescription} />
-            </div>
-          </article>
-        {/if}
-
-        {#if data.changelog.length}
-          <Changelog rows={data.changelog} />
-        {/if}
-      {:else if tab === 'screens'}
-        <Screens
-          title={project.title}
-          screenshots={project.screenshots}
-          videos={detail.videos}
-        />
-      {:else if tab === 'stack'}
-        <section class="card stack-card" aria-label="Stack">
-          <div class="card-header">stack · cat package.json</div>
-          <dl class="facts">
-            <div>
-              <dt>languages</dt>
-              <dd class="langs">
-                {#each project.languages as language (language)}
-                  <span class="lang"
-                    ><i class="dot" style:--c={languageColor(language)}
-                    ></i>{language}</span
-                  >
-                {:else}
-                  <span class="muted">—</span>
-                {/each}
-              </dd>
-            </div>
-            <div>
-              <dt>tags</dt>
-              <dd class="chips">
-                {#each detail.tags as tag (tag)}<span class="chip">{tag}</span
-                  >{/each}
-              </dd>
-            </div>
-            <div>
-              <dt>platform</dt>
-              <dd>{PLATFORM[detail.platformType]}</dd>
-            </div>
-            <div>
-              <dt>role</dt>
-              <dd>{ROLE[detail.developerRole]}</dd>
-            </div>
-            <div>
-              <dt>timeline</dt>
-              <dd>{span}</dd>
-            </div>
-            {#if detail.features.length}
-              <div>
-                <dt>qualities</dt>
-                <dd class="chips">
-                  {#each detail.features as feature (feature)}<span class="chip"
-                      >{FEATURE[feature]}</span
-                    >{/each}
-                </dd>
-              </div>
-            {/if}
-          </dl>
-        </section>
-      {:else}
-        <Changelog rows={data.changelog} />
-      {/if}
+  {#if hasStrip}
+    <div id="screens" class="anchor">
+      <Screens
+        title={project.title}
+        screenshots={project.screenshots}
+        videos={detail.videos}
+      />
     </div>
+  {/if}
 
-    <aside class="side enter" style:--d="440ms">
-      <section class="card box">
-        <h2>About</h2>
-        <p class="about">{project.description}</p>
-        {#if links.length}
-          <ul class="links">
-            {#each links as link (link.href)}
-              <li><StoreBadge kind={link.kind} href={link.href} /></li>
-            {/each}
-          </ul>
+  {#if lead}
+    <article class="card sheet readme">
+      <div class="card-header">
+        <span aria-hidden="true">☰</span> <b>README.md</b>
+      </div>
+      <div class="lead" class:paired={data.post || logBeside}>
+        <div class="prose">
+          <StrapiBlocks content={lead.blocks} />
+        </div>
+        {#if data.post}
+          <aside class="story">
+            <h2>The story behind it</h2>
+            <PostCard post={data.post} stacked />
+          </aside>
+        {:else if logBeside}
+          <aside id="changelog" class="anchor">
+            <Changelog rows={data.changelog} compact />
+          </aside>
         {/if}
-      </section>
-
-      {#if project.impactStats.length}
-        <section class="card impact" aria-label="Impact">
-          <h2>IMPACT</h2>
-          <dl>
-            {#each project.impactStats as stat (stat.id)}
-              <div>
-                <dt>{stat.label}</dt>
-                <dd class:good={stat.highlight}>{stat.value}</dd>
-              </div>
-            {/each}
-          </dl>
-        </section>
-      {/if}
-
-      {#if data.post}
-        <section class="card box">
-          <h2>The story behind it</h2>
-          <PostCard post={data.post} stacked />
-        </section>
-      {/if}
-
-      <section class="card box">
-        <h2>Stack</h2>
-        <div class="chips">
-          {#each project.stack as tag (tag)}<span class="chip">{tag}</span
-            >{/each}
-        </div>
-        <h2 class="complexity-title">Complexity</h2>
-        <div
-          class="meter"
-          role="meter"
-          aria-valuemin="1"
-          aria-valuemax="5"
-          aria-valuenow={detail.complexity}
-          aria-label="Complexity {detail.complexity} out of 5"
-        >
-          {#each [1, 2, 3, 4, 5] as n (n)}
-            <span class:on={n <= detail.complexity} style:--i={n}></span>
+      </div>
+      {#if rest.length || singleShot}
+        <div class="columns">
+          {#each rest as section, i (i)}
+            <section class="prose" class:sub={section.sub}>
+              <StrapiBlocks content={section.blocks} />
+            </section>
           {/each}
+          {#if singleShot}
+            <figure id="screens" class="single anchor">
+              <button
+                type="button"
+                onclick={() => viewer?.open(0)}
+                aria-label="Open screenshot"
+              >
+                <img
+                  src={singleShot.url}
+                  srcset={singleShot.srcset}
+                  sizes="(max-width: 767px) 88vw, 350px"
+                  alt="{project.title} screenshot"
+                  width={singleShot.width}
+                  height={singleShot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </figure>
+          {/if}
         </div>
-      </section>
-    </aside>
-  </div>
+      {/if}
+    </article>
+  {/if}
+
+  {#if data.changelog.length && !(lead && logBeside)}
+    <div id="changelog" class="anchor">
+      <Changelog rows={data.changelog} />
+    </div>
+  {/if}
 </div>
+
+{#if singleShot}
+  <ScreenshotViewer
+    bind:this={viewer}
+    title={project.title}
+    screenshots={project.screenshots}
+  />
+{/if}
 
 <style>
   .page {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
     padding-bottom: 48px;
   }
 
-  .head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
+  /* Clears the sticky nav when a link lands on a section. */
+  .anchor {
+    scroll-margin-top: 96px;
   }
 
-  .titles {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 24px 40px;
+    align-items: center;
+  }
+
+  .intro,
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
     min-width: 0;
   }
 
   .badges {
     display: flex;
     gap: 8px;
-    margin-bottom: 10px;
   }
 
   .title {
@@ -370,87 +392,17 @@
     text-wrap: balance;
   }
 
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 24px;
-    align-items: start;
-    margin-top: 22px;
-  }
-
-  .main {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    min-width: 0;
-  }
-
-  .side {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .box {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 22px;
-    box-shadow: none;
-  }
-
-  .box h2 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-  }
-
   .about {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--ink-2);
   }
 
-  /* Equal-width badges, two to a row: the stores together, source below. */
-  .links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 8px;
-    margin: 6px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .links :global(.badge) {
-    width: 100%;
-  }
-
   .impact {
-    position: relative;
-    overflow: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 22px;
-
-    color: var(--ink);
-  }
-
-  .impact h2 {
-    position: relative;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink-3);
-  }
-
-  .impact dl {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 12px 32px;
     margin: 0;
   }
 
@@ -464,6 +416,7 @@
     font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .impact dd.good {
@@ -471,14 +424,46 @@
   }
 
   .impact dt {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 14px 20px;
+    margin: 0;
+  }
+
+  .facts dt {
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--ink-3);
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: 14.5px;
   }
 
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   .chips .chip {
@@ -486,12 +471,22 @@
     border-radius: 8px;
   }
 
-  .complexity-title {
-    margin-top: 6px !important;
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qualities {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--ink-3);
   }
 
   .meter {
     display: flex;
+    width: 110px;
+    padding-top: 7px;
     gap: 4px;
   }
 
@@ -524,11 +519,88 @@
     font-weight: 600;
   }
 
-  .prose {
+  .lead {
     padding: 24px 28px 28px;
+  }
+
+  .lead .prose {
+    max-width: 75ch;
+    font-size: 17px;
+  }
+
+  .paired {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .story h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Short sections of uneven length: columns pack them without the gaps a
+     grid would leave under the short ones. */
+  .columns {
+    columns: 3 300px;
+    column-gap: 32px;
+    padding: 0 28px 8px;
+  }
+
+  .columns > * {
+    break-inside: avoid;
+    margin: 0;
+    padding: 18px 0 20px;
+    border-top: 1px solid var(--row-divider);
+  }
+
+  /* Part of the section before it, so no rule between them. */
+  .columns > .sub {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .columns :global(h4) {
     font-size: 16px;
-    line-height: 1.7;
+  }
+
+  /* No box on dark, so nothing to inset from: line up with the page. */
+  :global([data-theme='dark'])
+    .readme
+    :is(.lead, .columns, :global(.card-header)) {
+    padding-inline: 0;
+  }
+
+  .single button {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .single img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .prose {
+    font-size: 15px;
+    line-height: 1.65;
     color: var(--ink-body);
+  }
+
+  .prose > :global(:last-child) {
+    margin-bottom: 0;
   }
 
   .prose :global(:is(h1, h2, h3, h4, h5, h6)) {
@@ -613,79 +685,34 @@
     border-radius: 12px;
   }
 
-  .stack-card {
-    overflow: hidden;
-    box-shadow: none;
-  }
-
-  .facts {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-  }
-
-  .facts > div {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--row-divider);
-  }
-
-  .facts > div:last-child {
-    border-bottom: 0;
-  }
-
-  .facts dt {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    padding-top: 3px;
-  }
-
-  .facts dd {
-    margin: 0;
-    font-size: 15px;
-  }
-
-  .langs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-  }
-
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .muted {
-    color: var(--ink-4);
-  }
-
   @media (max-width: 1023px) {
-    .head {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 16px;
-    }
-
-    .layout {
+    .hero,
+    .paired {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 767px) {
-    .prose {
-      padding: 18px;
-      font-size: 15px;
+    .page {
+      gap: 28px;
     }
 
-    .facts > div {
-      grid-template-columns: 1fr;
-      gap: 6px;
-      padding: 12px 16px;
+    .facts {
+      grid-template-columns: 1fr 1fr;
+      justify-content: stretch;
+    }
+
+    .lead {
+      padding: 18px;
+      gap: 24px;
+    }
+
+    .lead .prose {
+      font-size: 16px;
+    }
+
+    .columns {
+      padding: 0 18px 4px;
     }
   }
 

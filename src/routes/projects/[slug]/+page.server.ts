@@ -54,7 +54,6 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
       complexity: project.complexity,
       startDate: project.startDate,
       endDate: project.endDate ?? null,
-      tags: (project.Tags ?? []).map((tag) => tag.name.trim()),
       features: (project.features ?? []).map((feature) => feature.flag),
       videos,
     },

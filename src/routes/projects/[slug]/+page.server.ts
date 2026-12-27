@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit'
 
 import { getStrapiMedia } from '#lib/constants/urls.js'
 import { projectChangelog, toProjectSummary } from '#lib/projects.js'
+import { getProjectPost } from '#lib/server/project-posts.js'
 import { getAllProjectSlugs, getProjectBySlug } from '#lib/server/strapi.js'
 import type { EntryGenerator, PageServerLoad } from './$types'
 
@@ -53,10 +54,10 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
       complexity: project.complexity,
       startDate: project.startDate,
       endDate: project.endDate ?? null,
-      tags: (project.Tags ?? []).map((tag) => tag.name.trim()),
       features: (project.features ?? []).map((feature) => feature.flag),
       videos,
     },
     changelog: projectChangelog(project),
+    post: await getProjectPost(params.slug, fetch),
   }
 }

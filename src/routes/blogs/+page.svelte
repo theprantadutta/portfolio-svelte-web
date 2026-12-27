@@ -241,7 +241,7 @@
     </div>
 
     {#if older.length}
-      <section class="older" aria-labelledby="older-title">
+      <section class="older defer" aria-labelledby="older-title">
         <h2 id="older-title" class="older-title">
           $ git log --skip=5 <span class="count"
             >· {older.length} older posts</span

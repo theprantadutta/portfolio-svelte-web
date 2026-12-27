@@ -20,7 +20,7 @@
 
 <!--
   Real app screenshots fanned above the heatmap, standing behind its card
-  (README §01's empty top-right). They back up "N apps in production" with
+  (README §01's empty top-right). They back up "N projects shipped" with
   the actual apps. Desktop only: below 1024px the hero stacks.
 -->
 {#if phones.length}

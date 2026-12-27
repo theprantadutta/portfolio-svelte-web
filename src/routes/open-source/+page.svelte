@@ -102,7 +102,7 @@
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="prs-title">
+  <section class="section defer" aria-labelledby="prs-title">
     <h2 id="prs-title" class="section-title enter" style:--d="400ms">
       <span aria-hidden="true">$ </span>gh pr list --state merged
       <span class="section-count">{count}</span>

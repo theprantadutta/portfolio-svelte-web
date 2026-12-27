@@ -1,3 +1,4 @@
+import { monthDay } from '#lib/format.js'
 import { shortHash } from '#lib/hash.js'
 import type { DevToArticle } from '#lib/types/blog-types.js'
 
@@ -40,11 +41,7 @@ export const toPostSummary = (article: DevToArticle): PostSummary => ({
  */
 export const postDate = (iso: string, now = new Date()) => {
   const date = new Date(iso)
-  const day = date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
+  const day = monthDay(iso)
   return date.getUTCFullYear() === now.getUTCFullYear()
     ? day
     : `${day} '${String(date.getUTCFullYear()).slice(2)}`

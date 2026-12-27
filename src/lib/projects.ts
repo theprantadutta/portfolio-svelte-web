@@ -198,12 +198,23 @@ export const projectStatus = (
       ? 'in progress'
       : 'planned'
 
-/** The projects that are really out there, for "N apps in production". */
+/** The projects that are really out there, for "N projects shipped". */
 export const liveProjectCount = (
   projects: Pick<ProjectDataAttributes, 'projectStatus'>[]
 ) => projects.filter((project) => projectStatus(project) === 'live').length
 
 const yearOf = (date?: string | null) => (date ? date.slice(0, 4) : '')
+
+/**
+ * Has Cloudinary send WebP or AVIF, whichever the browser takes, at a quality
+ * it picks per image. Strapi's variants keep the upload's format, and as PNG
+ * a feature graphic is about six times the size. Other URLs pass through.
+ */
+const optimized = (url: string) =>
+  url.replace(
+    /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
+    '$1f_auto,q_auto/'
+  )
 
 /** Builds a srcset from the size variants Strapi generated for an upload. */
 export const toImageRef = (
@@ -223,13 +234,17 @@ export const toImageRef = (
     .filter((f) => f?.url && f?.width)
     .sort((a, b) => a.width - b.width)
 
-  const url = getStrapiMedia(image.url ?? variants.at(-1)?.url ?? null)
-  if (!url) return null
+  const original = getStrapiMedia(image.url ?? variants.at(-1)?.url ?? null)
+  if (!original) return null
+  const url = optimized(original)
 
   const width = image.width ?? variants.at(-1)?.width ?? 0
   const height = image.height ?? variants.at(-1)?.height ?? 0
   const candidates = [
-    ...variants.map((f) => ({ url: getStrapiMedia(f.url)!, width: f.width })),
+    ...variants.map((f) => ({
+      url: optimized(getStrapiMedia(f.url)!),
+      width: f.width,
+    })),
     { url, width },
   ].filter(
     (c, i, all) => c.width && all.findIndex((o) => o.width === c.width) === i

@@ -8,17 +8,16 @@
   export const LANE_COLOR: Record<Lane, string> = {
     main: 'var(--action)',
     oss: 'var(--ink-3)',
-    writing: 'var(--control-edge)',
+    writing: 'var(--lane-quiet)',
   }
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte'
   import { cubicOut } from 'svelte/easing'
   import { slide } from 'svelte/transition'
 
   import { LANES } from '#lib/data/commits.js'
-  import { isBelowFold, prefersReducedMotion } from '#lib/motion/index.js'
+  import { prefersReducedMotion } from '#lib/motion/index.js'
   import { inview } from '#lib/motion/inview.js'
 
   interface Props {
@@ -49,20 +48,20 @@
 
   // Plays with the page-load choreography when on screen (CSS, gated on
   // data-ready); re-armed to play on scroll when it starts below the fold.
-  let card: HTMLElement
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
-  onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-  })
 </script>
 
 <section
-  bind:this={card}
   class="card graph"
   data-state={phase}
-  style:--base="{delay}ms"
+  style:--base="{phase === 'play' ? 0 : delay}ms"
   aria-label="Career as a git log"
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
+    // Starts just before it scrolls in, so the rows are never seen empty.
+    rootMargin: '0px 0px 15% 0px',
+  }}
 >
   <div class="legend">
     {#each LEGEND as item (item.lane)}
@@ -335,8 +334,8 @@
 
   /* --- Entrance (MOTION §2, step 8) -------------------------------------- */
   /* Each row's segment draws in turn, so the lanes read as one line drawing
-     downward over ~700ms; each dot pops as the line reaches it and each row
-     slides in 60ms after the last. */
+     downward over ~360ms; each dot pops as the line reaches it and each row
+     slides in 30ms after the last. */
 
   :global(html[data-js]:not([data-ready])) .graph .row .line,
   .graph[data-state='armed'] .row .line {
@@ -354,24 +353,20 @@
   }
 
   :global(html[data-ready]) .graph:not([data-state='armed']) .row .line {
-    animation: draw-down 117ms linear calc(var(--base) + var(--i) * 117ms) both;
+    animation: draw-down 60ms linear calc(var(--base) + var(--i) * 60ms) both;
   }
 
   :global(html[data-ready]) .graph:not([data-state='armed']) .row .node {
     animation: pop 300ms var(--ease-spring)
-      calc(var(--base) + var(--i) * 117ms + 58ms) both;
+      calc(var(--base) + var(--i) * 60ms + 30ms) both;
   }
 
   :global(html[data-ready])
     .graph:not([data-state='armed'])
     .row
     > :not(.lanes, .single) {
-    animation: row-in 400ms var(--ease-out) calc(var(--base) + var(--i) * 60ms)
+    animation: row-in 260ms var(--ease-out) calc(var(--base) + var(--i) * 30ms)
       both;
-  }
-
-  .graph[data-state='play'] {
-    --base: 0ms;
   }
 
   @keyframes row-in {

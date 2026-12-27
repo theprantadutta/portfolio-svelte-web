@@ -12,14 +12,14 @@
 
 <!--
   The project's Google Play feature graphic (1024 × 500), as the banner at
-  the top of the overview. It shares a view-transition name with the pinned
+  the top of the project page. It shares a view-transition name with the pinned
   card's panel, so it morphs between the list and the page.
 -->
 <figure class="feature" style:view-transition-name="project-shot-{slug}">
   <img
     src={image.url}
     srcset={image.srcset}
-    sizes="(max-width: 1023px) 92vw, 760px"
+    sizes="(max-width: 1023px) 92vw, 620px"
     alt="{title} feature graphic"
     width={image.width}
     height={image.height}

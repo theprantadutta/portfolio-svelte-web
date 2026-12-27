@@ -6,7 +6,7 @@
   const year = new Date().getFullYear()
 </script>
 
-<footer class="container-page">
+<footer class="container-page defer">
   <div class="inner">
     <small>&copy; {year} {profile.name}. All rights reserved.</small>
     <p>

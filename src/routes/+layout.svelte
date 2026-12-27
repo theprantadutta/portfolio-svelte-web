@@ -196,23 +196,58 @@
 
   /* Keep the horizon in view on long pages without stretching the artwork. */
   .landscape {
+    /* How much of the painting shows behind the text column. */
+    --behind-text: 13%;
+
     position: fixed;
     inset: 0;
     z-index: -2;
     pointer-events: none;
-    background: url('/hills-day.webp') center bottom / cover no-repeat;
+    background: url('../lib/assets/hills-day.webp') center bottom / cover
+      no-repeat;
     /* Let the painting show most clearly in the margins around the text. */
     mask-image: linear-gradient(
       to right,
       black,
-      rgb(0 0 0 / 22%) max(var(--gutter), 50% - var(--container) / 2),
-      rgb(0 0 0 / 22%) min(100% - var(--gutter), 50% + var(--container) / 2),
+      rgb(0 0 0 / var(--behind-text))
+        max(var(--gutter), 50% - var(--container) / 2),
+      rgb(0 0 0 / var(--behind-text))
+        min(100% - var(--gutter), 50% + var(--container) / 2),
       black
     );
   }
 
   :global([data-theme='dark']) .landscape {
-    background-image: url('/hills-night.webp');
+    /* Lit huts stand out on dark, so this stays fainter than in light. */
+    --behind-text: 7%;
+
+    background-image: url('../lib/assets/hills-night.webp');
+    /* Calm enough for text to sit straight on the page, without a box. */
+    filter: saturate(0.45) brightness(0.75);
+  }
+
+  /* On dark, a fade that ends at the text column reads as a hard line, so it
+     eases out and finishes a little way inside the column. */
+  @media (min-width: 1024px) {
+    :global([data-theme='dark']) .landscape {
+      --edge: max(var(--gutter), 50% - var(--container) / 2);
+
+      mask-image: linear-gradient(
+        to right,
+        black,
+        rgb(0 0 0 / 76%) calc(var(--edge) * 0.35),
+        rgb(0 0 0 / 48%) calc(var(--edge) * 0.7),
+        rgb(0 0 0 / 27%) calc(var(--edge)),
+        rgb(0 0 0 / 14%) calc(var(--edge) + 70px),
+        rgb(0 0 0 / var(--behind-text)) calc(var(--edge) + 180px),
+        rgb(0 0 0 / var(--behind-text)) calc(100% - (var(--edge) + 180px)),
+        rgb(0 0 0 / 14%) calc(100% - (var(--edge) + 70px)),
+        rgb(0 0 0 / 27%) calc(100% - (var(--edge))),
+        rgb(0 0 0 / 48%) calc(100% - (var(--edge) * 0.7)),
+        rgb(0 0 0 / 76%) calc(100% - (var(--edge) * 0.35)),
+        black
+      );
+    }
   }
 
   @media (max-width: 1023px) {
@@ -224,6 +259,11 @@
         rgb(0 0 0 / 25%) 85%,
         rgb(0 0 0 / 24%)
       );
+    }
+
+    /* The text spans the whole screen here, so there are no clear margins. */
+    :global([data-theme='dark']) .landscape {
+      opacity: 0.35;
     }
   }
 

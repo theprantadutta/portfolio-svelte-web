@@ -55,7 +55,7 @@
     align-items: flex-start;
     justify-content: center;
     gap: 18px;
-    height: 380px;
+    height: 310px;
     padding: 28px 28px 0;
     overflow: hidden;
     border-radius: 20px;

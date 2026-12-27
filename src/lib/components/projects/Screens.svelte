@@ -15,7 +15,7 @@
   let { title, screenshots, videos }: Props = $props()
 
   /**
-   * The screens tab: every screenshot in the CMS's order on one strip at a
+   * The screens section: every screenshot in the CMS's order on one strip at a
    * shared height, like a store listing, numbered and captioned. A click
    * opens the full-screen viewer at that shot. Screen recordings follow.
    */

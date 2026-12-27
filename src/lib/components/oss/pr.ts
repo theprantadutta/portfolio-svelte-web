@@ -1,3 +1,5 @@
+import { fullDate } from '#lib/format.js'
+
 /** One merged pull request on /open-source, as the page loads it. */
 export interface PullRequestView {
   number: number
@@ -29,11 +31,4 @@ export const diffBlocks = (pr: PullRequestView): DiffBlock[] => {
 
 /** "Oct 3, 2026", or null when GitHub could not date the merge. */
 export const mergedOn = (pr: PullRequestView) =>
-  pr.mergedAt
-    ? new Date(pr.mergedAt).toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-    : null
+  pr.mergedAt ? fullDate(pr.mergedAt) : null

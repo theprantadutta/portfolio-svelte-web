@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { compact } from '#lib/format.js'
   import { spotlight } from '#lib/motion/pointer.js'
 
   interface Props {
@@ -21,13 +22,7 @@
 
   const [owner, name] = $derived(repo.repo.split('/'))
 
-  const compact = new Intl.NumberFormat('en', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  })
-  const stars = $derived(
-    repo.stars === null ? null : compact.format(repo.stars).toLowerCase()
-  )
+  const stars = $derived(repo.stars === null ? null : compact(repo.stars))
 </script>
 
 <!-- One repository with merged work in it: the org, the stars, and how many

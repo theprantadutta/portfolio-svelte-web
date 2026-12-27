@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-
-  import { isBelowFold } from '#lib/motion/index.js'
   import { inview } from '#lib/motion/inview.js'
 
   interface Language {
@@ -20,19 +17,17 @@
 
   // The segments grow in from the left with the page (CSS, gated on
   // data-ready), or on first view when the card starts below the fold.
-  let card: HTMLElement
   let phase = $state<'idle' | 'armed' | 'play'>('idle')
-  onMount(() => {
-    if (isBelowFold(card)) phase = 'armed'
-  })
 </script>
 
 <section
-  bind:this={card}
   class="card side-card"
   data-phase={phase}
   aria-labelledby="languages-title"
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    arm: () => (phase = 'armed'),
+    enter: () => (phase = 'play'),
+  }}
 >
   <h2 id="languages-title" class="title">Languages</h2>
 

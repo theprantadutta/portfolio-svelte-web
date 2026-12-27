@@ -106,7 +106,7 @@
   </div>
 
   {#if data.featuredProjects.length}
-    <section class="more" aria-labelledby="work-title">
+    <section class="more defer" aria-labelledby="work-title">
       <header class="more-head" use:reveal>
         <h2 id="work-title" class="more-title">
           <span aria-hidden="true">$</span> ls projects --featured
@@ -124,7 +124,7 @@
   {/if}
 
   {#if data.latestPosts.length}
-    <section class="more" aria-labelledby="writing-title">
+    <section class="more defer" aria-labelledby="writing-title">
       <header class="more-head" use:reveal>
         <h2 id="writing-title" class="more-title">
           <span aria-hidden="true">$</span> ls posts --latest
@@ -135,13 +135,17 @@
       </header>
       <ul class="writing" use:reveal={{ stagger: true }}>
         {#each data.latestPosts as post (post.slug)}
-          <li><PostCard {post} /></li>
+          <li><PostCard {post} stacked /></li>
         {/each}
       </ul>
     </section>
   {/if}
 
-  <section class="card closing" aria-labelledby="closing-title" use:reveal>
+  <section
+    class="card closing defer"
+    aria-labelledby="closing-title"
+    use:reveal
+  >
     <div class="closing-text">
       <p class="closing-command">{home.closing.command}</p>
       <h2 id="closing-title">{home.closing.title}</h2>
@@ -222,7 +226,9 @@
 
   .headline {
     margin: 0;
-    font-size: clamp(40px, 5.2vw, 66px);
+    /* 65px, not more: the second sentence then fits the 600px column on one
+       line. At 66px it missed by a pixel, and wrapped only in some fonts. */
+    font-size: clamp(40px, 5.2vw, 65px);
     line-height: 1;
     letter-spacing: -0.045em;
     font-weight: 700;

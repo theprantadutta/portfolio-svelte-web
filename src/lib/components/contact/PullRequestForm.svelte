@@ -122,7 +122,7 @@
     </div>
   {:else}
     <form
-      class="card form"
+      class="card sheet form"
       action="/api/contact"
       method="POST"
       novalidate

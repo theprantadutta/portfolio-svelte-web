@@ -12,9 +12,11 @@
      * the moment they are clicked.
      */
     named?: boolean
+    /** Cover above the text on wide screens, for narrow columns. */
+    stacked?: boolean
   }
 
-  let { post, named = false }: Props = $props()
+  let { post, named = false, stacked = false }: Props = $props()
 
   let cover: HTMLElement
   let title: HTMLElement
@@ -27,6 +29,7 @@
 
 <a
   class="card post lift spotlight"
+  class:stacked
   href="/blogs/{post.slug}"
   use:spotlight
   onclick={named ? undefined : nameForTransition}
@@ -41,7 +44,7 @@
       alt=""
       fill
       class="object-cover"
-      sizes="140px"
+      sizes={stacked ? '(min-width: 1200px) 360px, 168px' : '168px'}
     />
   </div>
   <div class="text">
@@ -61,16 +64,17 @@
 <style>
   .post {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: 168px minmax(0, 1fr);
     gap: 16px;
     align-items: center;
     padding: 12px;
     border-radius: 16px;
   }
 
+  /* dev.to covers are 1000 x 420 and carry text, so they are never cropped. */
   .thumb {
     position: relative;
-    height: 86px;
+    aspect-ratio: 1000 / 420;
     border-radius: 10px;
     overflow: hidden;
     background: var(--chip);
@@ -112,15 +116,23 @@
     overflow: hidden;
   }
 
-  @media (max-width: 479px) {
-    .post {
-      grid-template-columns: 112px minmax(0, 1fr);
+  @media (min-width: 1200px) {
+    .stacked {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
       gap: 12px;
-      padding: 10px;
     }
 
-    .thumb {
-      height: 72px;
+    .stacked .text {
+      padding: 0 4px 4px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .post {
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
     }
 
     .title {

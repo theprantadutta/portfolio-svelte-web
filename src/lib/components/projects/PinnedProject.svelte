@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PostCard from '#components/blog/PostCard.svelte'
+  import type { PostSummary } from '#components/blog/posts.js'
   import Phone from '#components/projects/Phone.svelte'
   import StoreBadge, {
     type StoreKind,
@@ -6,7 +8,13 @@
   import { tilt } from '#lib/motion/pointer.js'
   import { languageColor, type ProjectSummary } from '#lib/projects.js'
 
-  let { project }: { project: ProjectSummary } = $props()
+  interface Props {
+    project: ProjectSummary
+    /** A post about the project, shown under its feature graphic. */
+    post?: PostSummary | null
+  }
+
+  let { project, post = null }: Props = $props()
 
   const shot = $derived(project.screenshots[0] ?? project.cover)
 
@@ -46,7 +54,7 @@
 </script>
 
 <article
-  class="pinned card"
+  class="pinned card sheet"
   class:framed={Boolean(project.featureGraphic)}
   aria-labelledby="pinned-title"
 >
@@ -96,7 +104,7 @@
         open case study <span class="arrow">→</span>
       </a>
       {#if project.screenshots.length}
-        <a class="btn btn-outline" href="/projects/{project.slug}?tab=screens"
+        <a class="btn btn-outline" href="/projects/{project.slug}#screens"
           >screenshots</a
         >
       {/if}
@@ -127,6 +135,9 @@
         style:view-transition-name="project-shot-{project.slug}"
       />
     </div>
+    {#if post}
+      <div class="post"><PostCard {post} /></div>
+    {/if}
   {:else}
     <div class="panel" use:tilt>
       {#if shot}
@@ -194,7 +205,7 @@
   .desc {
     margin: 0;
     max-width: 520px;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
     color: var(--ink-2);
   }
@@ -292,15 +303,47 @@
   }
 
   /* Framed showcase: the feature graphic on the left of a plain card, at
-     its own shape, with the text beside it. */
+     its own shape, with the text beside it. Both sides start and end on the
+     same lines: the post grows to meet the end of the text. */
   .pinned.framed {
+    --pad: 26px;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'frame body'
+      'post body';
+    gap: 16px 36px;
+    padding: var(--pad);
+    overflow: visible;
+  }
+
+  /* No box on dark, so nothing to inset from: line up with the page. */
+  :global([data-theme='dark']) .pinned.framed {
+    --pad: 0px;
+    border-width: 0;
+  }
+
+  .framed .body {
+    grid-area: body;
+    padding: 0;
   }
 
   .frame {
-    order: -1;
-    padding: 26px 0 26px 26px;
+    grid-area: frame;
+  }
+
+  /* Above the stretched title link, like the buttons. */
+  .post {
+    grid-area: post;
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .post :global(.card) {
+      grid-template-columns: 232px minmax(0, 1fr);
+      height: 100%;
+    }
   }
 
   .graphic {
@@ -336,10 +379,8 @@
     /* Tablets and phones: the graphic stacks on top at full width. */
     .pinned.framed {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .frame {
-      padding: 22px 22px 0;
+      grid-template-rows: none;
+      grid-template-areas: 'frame' 'body' 'post';
     }
   }
 
@@ -359,8 +400,8 @@
       top: 18px;
     }
 
-    .frame {
-      padding: 14px 14px 0;
+    .pinned.framed {
+      --pad: 14px;
     }
 
     .graphic {

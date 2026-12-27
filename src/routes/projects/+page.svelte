@@ -9,11 +9,13 @@
   import PinnedProject from '#components/projects/PinnedProject.svelte'
   import ProjectCard from '#components/projects/ProjectCard.svelte'
   import PageHeader from '#components/ui/PageHeader.svelte'
+  import { home } from '#lib/data/profile.js'
   import { prefersReducedMotion } from '#lib/motion/index.js'
   import { reveal } from '#lib/motion/reveal.js'
   import {
     PROJECT_FILTERS,
     type ProjectFilter,
+    type ProjectKind,
     type ProjectSummary,
   } from '#lib/projects.js'
   import { SITE_URL } from '#lib/site.js'
@@ -49,6 +51,28 @@
   const showPinned = $derived(pinned && matches(pinned, filter))
   const grid = $derived(
     data.projects.filter((p) => p !== pinned && matches(p, filter))
+  )
+
+  /** The best few, in their own order; the pinned project is already on top. */
+  const selected = $derived(
+    home.selectedProjects.flatMap(
+      (slug) => data.projects.find((p) => p.slug === slug && p !== pinned) ?? []
+    )
+  )
+
+  const GROUPS: { name: string; kinds: ProjectKind[] }[] = [
+    { name: 'apps', kinds: ['mobile'] },
+    { name: 'games', kinds: ['game'] },
+    { name: 'web', kinds: ['web'] },
+    { name: 'infra', kinds: ['infra', 'cli'] },
+  ]
+  const groups = $derived(
+    GROUPS.map(({ name, kinds }) => ({
+      name,
+      projects: data.projects.filter(
+        (p) => p !== pinned && !selected.includes(p) && kinds.includes(p.kind)
+      ),
+    })).filter((group) => group.projects.length)
   )
 
   const choose = (next: ProjectFilter) => {
@@ -138,11 +162,37 @@
   <div class="content">
     {#if showPinned && pinned}
       <div class="enter" style:--d="360ms" in:enter out:leave>
-        <PinnedProject project={pinned} />
+        <PinnedProject project={pinned} post={data.pinnedPost} />
       </div>
     {/if}
 
-    {#if grid.length}
+    {#if filter === 'All'}
+      {#if selected.length}
+        <section class="defer" aria-labelledby="selected-title">
+          <h2 id="selected-title" class="group-title">
+            <span aria-hidden="true">$</span> ls --best
+          </h2>
+          <ul class="grid" use:reveal={{ stagger: true }}>
+            {#each selected as project (project.slug)}
+              <li><ProjectCard {project} /></li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+      {#each groups as group (group.name)}
+        <section class="defer" aria-labelledby="group-{group.name}">
+          <h2 id="group-{group.name}" class="group-title">
+            <span aria-hidden="true">$</span> ls {group.name}/
+            <span class="pill">{group.projects.length}</span>
+          </h2>
+          <ul class="small grid" use:reveal={{ stagger: true }}>
+            {#each group.projects as project (project.slug)}
+              <li><ProjectCard {project} compact /></li>
+            {/each}
+          </ul>
+        </section>
+      {/each}
+    {:else if grid.length}
       <ul class="grid" use:reveal={{ stagger: true }}>
         {#each grid as project, i (project.slug)}
           <li
@@ -187,6 +237,22 @@
     list-style: none;
   }
 
+  .small {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+
   .empty {
     margin: 0;
     padding: 40px 0;
@@ -201,7 +267,8 @@
   }
 
   @media (max-width: 1023px) {
-    .grid {
+    .grid,
+    .small {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -212,9 +279,10 @@
       margin-top: 14px;
     }
 
-    .grid {
+    .grid,
+    .small {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
   }
 </style>

@@ -7,6 +7,7 @@
   import Toc from '#components/blog/Toc.svelte'
   import DevToImage from '#components/DevToImage.svelte'
   import Avatar from '#components/ui/Avatar.svelte'
+  import { grouped } from '#lib/format.js'
   import { SITE_URL } from '#lib/site.js'
   import type { PageData } from './$types'
 
@@ -143,7 +144,7 @@
         </figure>
       {/if}
 
-      <div class="enter" style:--d="240ms">
+      <div class="enter reading" style:--d="240ms">
         <ArticleBody html={data.html} bind:element={body} />
       </div>
     </article>
@@ -153,7 +154,7 @@
         <Reactions {reactions} variant="card" />
         <section class="card commit" aria-labelledby="commit-title">
           <h2 id="commit-title" class="label">COMMIT</h2>
-          <p>{post.hash} · +{post.words.toLocaleString('en-US')} words</p>
+          <p>{post.hash} · +{grouped(post.words)} words</p>
           <p>edited <time datetime={post.editedAt}>{edited}</time></p>
           <a class="source" href={post.url} target="_blank" rel="noopener"
             >view source ↗</a
@@ -244,6 +245,17 @@
     object-fit: cover;
   }
 
+  /* The article sits on a panel that reaches a little past the text column, so
+     the measure and the cover's edges stay where they are. */
+  .reading {
+    --bleed: 24px;
+
+    margin: 6px 0 var(--bleed);
+    border-radius: 2px;
+    background: var(--panel);
+    box-shadow: 0 0 0 var(--bleed) var(--panel);
+  }
+
   .commit {
     display: flex;
     flex-direction: column;
@@ -312,6 +324,10 @@
   @media (max-width: 767px) {
     .page {
       padding-top: 6px;
+    }
+
+    .reading {
+      --bleed: 12px;
     }
 
     .main {

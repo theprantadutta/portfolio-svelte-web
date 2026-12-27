@@ -13,7 +13,7 @@ export const profile = {
   name: 'Pranta Dutta',
   handle: 'pranta',
   role: 'Flutter & Mobile Engineer',
-  years: '4+',
+  years: '5',
   location: 'Chattogram, Bangladesh',
   city: 'Chattogram',
   timezone: 'UTC+6',
@@ -71,10 +71,11 @@ export const socials: Social[] = [
 
 /** The three numbers under the activity heatmap on the home page. */
 export const heroStats = [
-  // From the CV: Snake Classic 10,000+ and PinPoint 1,000+ downloads.
-  { value: 11, suffix: 'k+', label: 'downloads' },
-  // KDS Portal's workforce. "daily" is the design's wording: confirm.
-  { value: 20, suffix: 'k+', label: 'daily users' },
+  // Snake Classic alone is past 50,000 on Google Play. Keep in step with
+  // `releases` below and `indieDeveloper` in experience.ts.
+  { value: 50, suffix: 'k+', label: 'downloads' },
+  // KDS Group's workforce, who use the in-house systems (the CV's figure).
+  { value: 20, suffix: 'k+', label: 'company users' },
   // The total on the dev.to dashboard (127,495 on 2026-11-05). It isn't in the
   // public API, so it is updated by hand, along with the copies in `releases`,
   // commits.ts and the /blogs header.
@@ -82,10 +83,9 @@ export const heroStats = [
 ] as const
 
 export const home = {
-  headline: 'Four years of commits.',
+  headline: 'Five years of commits.',
   /** `{n}` is the number of live projects, so not ones still in progress. */
-  headlineAccent: '{n} apps in production.',
-  headlineAccentShort: '{n} apps shipped.',
+  headlineAccent: '{n} projects shipped.',
   lead: "I'm Pranta, a Flutter & mobile engineer. I build the apps, the APIs and the infra between them, and I've had code merged into the Flutter SDK.",
   leadShort:
     'Flutter & mobile engineer. Apps, APIs and the infra between them.',
@@ -101,6 +101,18 @@ export const home = {
    * project without one is skipped.
    */
   featuredProjects: ['snake-classic', 'ai-persona', 'atlas'],
+  /**
+   * The best work on /projects, by slug, in this order: it follows the pinned
+   * project, and everything else is grouped by kind below it.
+   */
+  selectedProjects: [
+    'kds-portal',
+    'kds-lens',
+    'kai',
+    'kds-zakat',
+    'atlas',
+    'ai-persona',
+  ],
   /** How many of the newest posts to list under the projects. */
   latestPosts: 3,
   /** The card under the posts. */
@@ -108,6 +120,15 @@ export const home = {
     command: '$ git checkout -b your-app',
     title: 'Your app could be the next commit.',
   },
+}
+
+/**
+ * A dev.to post to feature beside a project, by project slug → post slug: in
+ * the pinned card on /projects and in the project page's sidebar.
+ */
+export const projectPosts: Record<string, string> = {
+  'snake-classic':
+    'my-snake-game-made-104-from-ads-in-a-month-first-i-had-to-follow-my-own-advice-2km7',
 }
 
 /** /about, rendered as a README. */
@@ -152,7 +173,7 @@ export const readme = {
  */
 export const releases = [
   { value: '16+', label: 'in-house systems used by 20,000+ people' },
-  { value: '{apps}', label: 'public apps, 11,000+ downloads' },
+  { value: '{apps}', label: 'public apps, 50,000+ downloads' },
   { value: '{prs}', label: 'merged open-source PRs' },
   { value: '40', label: 'CI/CD pipelines, 17 self-hosted services' },
   { value: '127k', label: 'article views' },

@@ -91,9 +91,8 @@ Blog reactions and the heatmap are the only things that change without one.
   different branches of the layout. Only ever written in the browser.
 - **Site index** (`site-index.svelte.ts`): `/search.json` (every project and
   post, plus counts), loaded at idle and shared by the palette and the menu.
-- **URL state**: `?type=` (projects filter), `?tab=` (project page tab) and
-  `?q=` (blog search) are written with a shallow `goto` and read only in the
-  browser (see "Query strings on prerendered pages").
+- **URL state**: `?type=` (projects filter) and `?q=` (blog search) are
+  written with a shallow `goto` and read only in the browser (see "Query strings on prerendered pages").
 
 ### Data Layer
 
@@ -169,6 +168,13 @@ shows it as a banner above the overview and the pinned card shows it in its
 panel. Any other cover (most are still phone screenshots) is ignored there,
 and those projects keep the three-phone gallery. Uploading a 1024 × 500 cover
 is all it takes to switch a project.
+
+`/projects` shows the pinned project, then `home.selectedProjects` (slugs in
+`profile.ts`), then everything else grouped by kind; choosing a filter flattens
+it into one grid. `ProjectThumb.svelte` draws each card's picture: the feature
+graphic, else up to three phone screenshots, else the project's metric. A lone
+portrait screenshot counts as none, because the confidential projects upload a
+"screenshots unavailable" notice there.
 
 The home page's three project cards also need one. `home.featuredProjects` in
 `src/lib/data/profile.ts` lists them by slug, and a slug whose project has no
@@ -261,6 +267,13 @@ shared component classes (`.card`, `.btn`, `.pill`, `.chip`, `.field`,
 `.eyebrow`, `.h-page`). Components style themselves in scoped `<style>`
 blocks against those tokens. **The tokens are the only colours**: never add a
 literal colour that a token already covers.
+
+The landscape sits behind everything, so surfaces are translucent tokens:
+`--card-fill` for link cards (`.card.lift`), `--panel` for long text and forms
+(`.card.sheet`). On dark, `--panel` is transparent and the painting is dimmed
+instead: every fill tried there read as a block cut out of the scene. Any other
+`.card` is only a rule across the top. The nav's
+blur must stay on `.nav` itself: on its `::before` it does not render.
 
 Tailwind runs as a **Vite plugin** (`@tailwindcss/vite`), not through PostCSS.
 There is no `postcss.config.js`; adding one will break `@import 'tailwindcss'`.
@@ -406,9 +419,9 @@ Two things about this route are load-bearing:
 
 ### Query strings on prerendered pages
 
-`/projects?type=`, `/projects/[slug]?tab=` and `/blogs?q=` are all handled in
-the browser against data baked into the page, so each page stays one static
-file. `page.url.searchParams` **throws during prerendering** — a static file
+`/projects?type=` and `/blogs?q=` are both handled in the browser against data
+baked into the page, so each page stays one static file.
+`page.url.searchParams` **throws during prerendering** — a static file
 cannot depend on a query string — so the value is read in `onMount` (or behind
 `browser`) and written back with `goto(url, { shallow: true, replace: true,
 state: page.state })`. Without `shallow` it would be a real navigation that
@@ -537,7 +550,7 @@ its archive the two will collide and only one can be up at a time.
 - Navigation uses plain `<a href>`. SvelteKit intercepts same-origin anchors
   for client-side routing automatically, so there is never a reason to call
   `goto()` from an `onclick` on a link — that produces markup no keyboard user
-  or crawler can use. Filters, tabs and search are buttons and inputs, not
+  or crawler can use. Filters and search are buttons and inputs, not
   links, so they update the query string with a shallow `goto`.
 - **Every link that leaves the site opens in a new tab**
   (`target="_blank" rel="noopener noreferrer"`), Pranta's rule. That includes

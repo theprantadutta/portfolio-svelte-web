@@ -36,7 +36,3 @@ export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3.4)
 export const finePointer = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches
-
-/** True when an element starts below the visible part of the page. */
-export const isBelowFold = (node: Element) =>
-  node.getBoundingClientRect().top > window.innerHeight

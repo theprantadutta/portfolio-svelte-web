@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Menu from '@lucide/svelte/icons/menu'
   import { onMount } from 'svelte'
   import PageGlow from '#components/chrome/PageGlow.svelte'
   import PostCard from '#components/blog/PostCard.svelte'
@@ -31,7 +32,16 @@
   onMount(() => {
     const wanted = new URL(location.href).searchParams.get('tab')
 
-    if (wanted) document.getElementById(wanted)?.scrollIntoView()
+    const section = wanted && document.getElementById(wanted)
+    if (!section) return
+
+    // Phones put off laying out the README (`.defer`), and it only takes its
+    // real height once near the screen. Lay it out first, or the page grows
+    // after the jump and the section ends up further down.
+    document
+      .querySelector<HTMLElement>('.readme.defer')
+      ?.style.setProperty('content-visibility', 'visible')
+    section.scrollIntoView()
   })
 
   /**
@@ -184,7 +194,7 @@
           style:--pill="var(--control-edge)"
           style:--pill-ink="var(--on-control)"
         >
-          ● {status}
+          <i class="status-dot"></i>{status}
         </span>
         <span class="pill">{KIND_LABEL[project.kind]}</span>
       </div>
@@ -194,7 +204,7 @@
       >
         <WordReveal text={project.title} delay={120} />
       </h1>
-      <p class="about enter" style:--d="240ms">{project.description}</p>
+      <p class="about enter at-once" style:--d="240ms">{project.description}</p>
 
       {#if project.impactStats.length}
         <dl class="impact enter" style:--d="300ms" aria-label="Impact">
@@ -291,9 +301,9 @@
   {/if}
 
   {#if lead}
-    <article class="card sheet readme">
+    <article class="card sheet readme defer">
       <div class="card-header">
-        <span aria-hidden="true">☰</span> <b>README.md</b>
+        <Menu size={12} aria-hidden="true" /> <b>README.md</b>
       </div>
       <div class="lead" class:paired={data.post || logBeside}>
         <div class="prose">

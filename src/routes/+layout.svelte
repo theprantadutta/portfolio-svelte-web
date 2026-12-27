@@ -267,6 +267,19 @@
     }
   }
 
+  /* Upright phones only ever show a narrow strip of the painting, so they get
+     a crop of it. The crop starts at 64% of what it leaves out, which keeps
+     `background-position: 64%` on exactly the same spot as the full one. */
+  @media (max-width: 767px) and (max-aspect-ratio: 9/10) {
+    .landscape {
+      background-image: url('../lib/assets/hills-day-phone.webp');
+    }
+
+    :global([data-theme='dark']) .landscape {
+      background-image: url('../lib/assets/hills-night-phone.webp');
+    }
+  }
+
   main {
     flex: 1;
     padding-top: 16px;

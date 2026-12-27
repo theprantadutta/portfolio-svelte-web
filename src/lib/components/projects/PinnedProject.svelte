@@ -61,7 +61,9 @@
   <div class="body">
     <div class="pills">
       <span class="pill">pinned</span>
-      <span class="pill">● {project.status}</span>
+      <span class="pill">
+        <i class="status-dot"></i>{project.status}
+      </span>
     </div>
 
     <h2 id="pinned-title" class="title">
@@ -72,7 +74,9 @@
       >
         {project.title}
       </a>
-      <span class="live-m">● {project.status}</span>
+      <span class="live-m">
+        <i class="status-dot"></i>{project.status}
+      </span>
     </h2>
 
     <p class="desc">{project.description}</p>
@@ -436,7 +440,9 @@
     }
 
     .live-m {
-      display: inline;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 400;

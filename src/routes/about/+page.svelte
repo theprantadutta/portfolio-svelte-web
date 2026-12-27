@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Menu from '@lucide/svelte/icons/menu'
   import Globe from '@lucide/svelte/icons/globe'
   import Mail from '@lucide/svelte/icons/mail'
   import MapPin from '@lucide/svelte/icons/map-pin'
@@ -46,7 +47,7 @@
     aria-labelledby="readme-title"
   >
     <div class="file-bar">
-      <span aria-hidden="true">☰</span>
+      <Menu size={12} aria-hidden="true" />
       <span class="file">README.md</span>
       <span class="edited">
         last edited <RelativeTime date={readme.editedAt} />

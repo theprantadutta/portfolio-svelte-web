@@ -275,10 +275,16 @@
 }
 
 @theme {
-  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
+  /* The emoji fonts are named so the browser does not have to search every
+     installed font for one, which is slow enough to notice on page load. */
+  --font-emoji:
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans:
+    'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif,
+    var(--font-emoji);
   --font-mono:
     'Geist Mono', 'Geist Mono Fallback', ui-monospace, SFMono-Regular, Menlo,
-    monospace;
+    monospace, var(--font-emoji);
 
   --breakpoint-sm: 30rem;
 
@@ -511,6 +517,15 @@ html[data-js]:not([data-ready]) :is(.enter, .enter-x, .enter-down, .word > *) {
 html[data-ready] .enter {
   animation: rise var(--dur-4) var(--ease-out) var(--d, 0ms) both;
   --rise: 12px;
+}
+
+/* The main text of a page on phones: shown with the first paint instead of
+   waiting for the fonts and the fade, so there is something to read at once. */
+@media (max-width: 767px) {
+  html[data-js] .enter.at-once {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }
 
 html[data-ready] .enter-x {
@@ -898,6 +913,17 @@ html[data-vt='theme']::view-transition-new(root) {
     font-size: 12px;
     line-height: 1.4;
     white-space: nowrap;
+  }
+
+  /* A status dot. Drawn rather than typed: Geist has no "●", and looking for
+     a font that does delays the first paint. */
+  .status-dot {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
   .chip {

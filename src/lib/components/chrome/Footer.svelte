@@ -10,8 +10,9 @@
   <div class="inner">
     <small>&copy; {year} {profile.name}. All rights reserved.</small>
     <p>
-      Built with SvelteKit, Tailwind CSS, Strapi and <span class="ai">AI</span
-      >&nbsp;✨
+      Built with SvelteKit, Tailwind CSS, Strapi and <span class="ai">
+        AI
+      </span>&nbsp;✨
     </p>
   </div>
 </footer>

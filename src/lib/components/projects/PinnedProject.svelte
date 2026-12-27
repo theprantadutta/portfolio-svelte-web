@@ -69,8 +69,9 @@
         href="/projects/{project.slug}"
         class="stretched"
         style:view-transition-name="project-title-{project.slug}"
-        >{project.title}</a
       >
+        {project.title}
+      </a>
       <span class="live-m">● {project.status}</span>
     </h2>
 
@@ -89,10 +90,9 @@
 
     <div class="langs">
       {#each project.languages as language (language)}
-        <span class="lang"
-          ><i class="dot" style:--c={languageColor(language)}
-          ></i>{language}</span
-        >
+        <span class="lang">
+          <i class="dot" style:--c={languageColor(language)}></i>{language}
+        </span>
       {/each}
       {#if project.stack.length}
         <span class="stack">{project.stack.slice(0, 4).join(' · ')}</span>
@@ -104,9 +104,9 @@
         open case study <span class="arrow">→</span>
       </a>
       {#if project.screenshots.length}
-        <a class="btn btn-outline" href="/projects/{project.slug}#screens"
-          >screenshots</a
-        >
+        <a class="btn btn-outline" href="/projects/{project.slug}#screens">
+          screenshots
+        </a>
       {/if}
     </div>
 

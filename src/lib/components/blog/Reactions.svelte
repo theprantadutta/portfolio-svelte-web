@@ -110,8 +110,10 @@
           aria-hidden="true"
           style:--dx="{particle.dx}px"
           style:--dy="{particle.dy}px"
-          style:--rot="{particle.rotate}deg">{reaction.emoji}</span
+          style:--rot="{particle.rotate}deg"
         >
+          {reaction.emoji}
+        </span>
       {/each}
     </button>
   {/each}

@@ -83,9 +83,9 @@
         Code shipped inside the Flutter SDK, used by every Flutter app.
       </h2>
     </div>
-    <a class="btn btn-primary story" href={STORY}
-      >read the story <span class="arrow">→</span></a
-    >
+    <a class="btn btn-primary story" href={STORY}>
+      read the story <span class="arrow">→</span>
+    </a>
   </section>
 
   <section class="section" aria-labelledby="repos-title">

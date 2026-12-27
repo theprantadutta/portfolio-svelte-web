@@ -29,9 +29,9 @@
       open another <span class="arrow">→</span>
     </button>
   {:else}
-    <a class="btn btn-outline" href="/"
-      >$ git checkout main <span class="arrow">→</span></a
-    >
+    <a class="btn btn-outline" href="/">
+      $ git checkout main <span class="arrow">→</span>
+    </a>
   {/if}
 </section>
 

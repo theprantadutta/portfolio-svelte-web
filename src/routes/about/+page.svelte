@@ -48,9 +48,9 @@
     <div class="file-bar">
       <span aria-hidden="true">☰</span>
       <span class="file">README.md</span>
-      <span class="edited"
-        >last edited <RelativeTime date={readme.editedAt} /></span
-      >
+      <span class="edited">
+        last edited <RelativeTime date={readme.editedAt} />
+      </span>
     </div>
 
     <div class="body">
@@ -108,10 +108,10 @@
           </button>
         </li>
         <li>
-          <a href="/"
-            ><Globe size={14} strokeWidth={1.75} aria-hidden="true" />
-            {profile.site}</a
-          >
+          <a href="/">
+            <Globe size={14} strokeWidth={1.75} aria-hidden="true" />
+            {profile.site}
+          </a>
         </li>
       </ul>
     </section>

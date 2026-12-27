@@ -182,8 +182,10 @@
         <span
           class="pill"
           style:--pill="var(--control-edge)"
-          style:--pill-ink="var(--on-control)">● {status}</span
+          style:--pill-ink="var(--on-control)"
         >
+          ● {status}
+        </span>
         <span class="pill">{KIND_LABEL[project.kind]}</span>
       </div>
       <h1

@@ -113,10 +113,10 @@
 
       <p class="byline enter" style:--d="160ms">
         <Avatar size={28} />
-        <span
-          >Pranta Dutta · <time datetime={post.publishedAt}>{published}</time> · {post.minutes}
-          min read</span
-        >
+        <span>
+          Pranta Dutta · <time datetime={post.publishedAt}>{published}</time> · {post.minutes}
+          min read
+        </span>
       </p>
       <p class="meta-m">
         <time datetime={post.publishedAt}>{published}</time> · {post.minutes} min
@@ -156,9 +156,9 @@
           <h2 id="commit-title" class="label">COMMIT</h2>
           <p>{post.hash} · +{grouped(post.words)} words</p>
           <p>edited <time datetime={post.editedAt}>{edited}</time></p>
-          <a class="source" href={post.url} target="_blank" rel="noopener"
-            >view source ↗</a
-          >
+          <a class="source" href={post.url} target="_blank" rel="noopener">
+            view source ↗
+          </a>
         </section>
       </div>
     </aside>

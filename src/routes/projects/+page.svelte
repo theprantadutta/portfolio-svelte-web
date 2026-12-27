@@ -206,8 +206,9 @@
       </ul>
     {:else if !showPinned}
       <p class="empty">
-        <span class="muted">$ ls ~/projects --type={filter.toLowerCase()}</span
-        ><br />
+        <span class="muted">
+          $ ls ~/projects --type={filter.toLowerCase()}
+        </span><br />
         Nothing here yet.
       </p>
     {/if}

@@ -50,7 +50,7 @@
 
   .cover {
     position: relative;
-    height: 290px;
+    aspect-ratio: 1000 / 420;
     overflow: hidden;
     background: var(--chip);
   }

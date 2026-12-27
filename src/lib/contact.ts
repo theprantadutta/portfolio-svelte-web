@@ -13,7 +13,8 @@ export const CONTACT_LABELS = [
 
 export type ContactLabel = (typeof CONTACT_LABELS)[number]['id']
 
-export const DEFAULT_LABELS: ContactLabel[] = ['full-time']
+/** Nothing preselected: visitors come for freelance work as often as jobs. */
+export const DEFAULT_LABELS: ContactLabel[] = []
 
 export interface ContactInput {
   name: string

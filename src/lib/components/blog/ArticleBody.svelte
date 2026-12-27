@@ -160,7 +160,20 @@
   }
 
   .article-body :global(:is(ul, ol)) {
-    padding-left: 1.3em;
+    padding-left: 1.5em;
+  }
+
+  /* Tailwind's reset removes the markers. */
+  .article-body :global(ul) {
+    list-style: disc;
+  }
+
+  .article-body :global(ol) {
+    list-style: decimal;
+  }
+
+  .article-body :global(li::marker) {
+    color: var(--ink-4);
   }
 
   .article-body :global(li + li) {

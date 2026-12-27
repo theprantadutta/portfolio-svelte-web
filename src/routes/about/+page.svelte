@@ -41,7 +41,7 @@
 
 <div class="container-page page">
   <article
-    class="card readme enter"
+    class="card sheet readme enter"
     style:--d="80ms"
     aria-labelledby="readme-title"
   >

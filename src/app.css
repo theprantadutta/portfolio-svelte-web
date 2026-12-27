@@ -74,6 +74,10 @@
   --grid-opacity: 0.6;
   --surface: #ffffff;
   --glass: rgb(218 232 226 / 78%);
+  /* Behind link cards, and behind long text: a lifted surface in both themes,
+     so the painting never competes with the words. */
+  --card-fill: rgb(251 253 252 / 92%);
+  --panel: rgb(253 254 254 / 96%);
   --control-base: #d5e3de;
   --control: color-mix(in srgb, var(--action) 8%, transparent);
   --control-hover: #cadfd8;
@@ -176,6 +180,8 @@
   --grid-opacity: 1;
   --surface: #16181d;
   --glass: rgb(12 28 36 / 80%);
+  --card-fill: rgb(23 35 43 / 94%);
+  --panel: rgb(20 31 39 / 97%);
   --control-base: #233b40;
   --control: color-mix(in srgb, var(--action) 8%, transparent);
   --control-hover: #29474b;
@@ -239,6 +245,8 @@
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --glass: var(--surface);
+    --card-fill: var(--surface);
+    --panel: var(--surface);
     --control: var(--control-base);
   }
 }
@@ -742,7 +750,21 @@ html[data-vt='theme']::view-transition-new(root) {
   .card.lift {
     border: 1px solid var(--divider);
     border-radius: 14px;
-    background: color-mix(in srgb, var(--bg) 14%, transparent);
+    background: var(--card-fill);
+  }
+
+  /* Long text and forms get a real surface to sit on. */
+  .card.sheet {
+    border: 1px solid var(--divider);
+    border-radius: 18px;
+    background: var(--panel);
+  }
+
+  /* A section that is only a rule across the top has no corners: a radius
+     would bend the ends of the line. Important, so it also beats the radii
+     components set in their own scoped styles. */
+  .card:not(.lift, .sheet, .heat-card, .merged) {
+    border-radius: 0 !important;
   }
 
   /* The activity grid overlaps the phone artwork. */

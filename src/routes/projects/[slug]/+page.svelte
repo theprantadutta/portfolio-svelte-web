@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
   import PageGlow from '#components/chrome/PageGlow.svelte'
+  import PostCard from '#components/blog/PostCard.svelte'
   import Changelog from '#components/projects/Changelog.svelte'
   import FeatureGraphic from '#components/projects/FeatureGraphic.svelte'
   import Gallery from '#components/projects/Gallery.svelte'
@@ -213,7 +214,7 @@
         {/if}
 
         {#if detail.longDescription?.length}
-          <article class="card readme">
+          <article class="card sheet readme">
             <div class="card-header">
               <span aria-hidden="true">☰</span> <b>README.md</b>
             </div>
@@ -309,6 +310,13 @@
               </div>
             {/each}
           </dl>
+        </section>
+      {/if}
+
+      {#if data.post}
+        <section class="card box">
+          <h2>The story behind it</h2>
+          <PostCard post={data.post} stacked />
         </section>
       {/if}
 
@@ -546,7 +554,16 @@
 
   .prose :global(:is(ul, ol)) {
     margin: 0 0 1em;
-    padding-left: 1.3em;
+    padding-left: 1.5em;
+  }
+
+  /* Tailwind's reset removes the markers. */
+  .prose :global(ul) {
+    list-style: disc;
+  }
+
+  .prose :global(ol) {
+    list-style: decimal;
   }
 
   .prose :global(li) {

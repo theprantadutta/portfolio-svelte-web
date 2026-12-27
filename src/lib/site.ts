@@ -11,4 +11,4 @@ export const SITE_URL = 'https://pranta.dev'
 export const SITE_NAME = 'Pranta Dutta'
 
 export const SITE_DESCRIPTION =
-  'Pranta Dutta is a Flutter & Mobile Engineer with 4+ years of experience building production apps, backend APIs, and AI-powered systems.'
+  'Pranta Dutta is a Flutter & Mobile Engineer with 5 years of experience building production apps, backend APIs, and AI-powered systems.'

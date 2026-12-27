@@ -164,34 +164,26 @@
     height: 72px;
     font-family: var(--font-mono);
     font-size: 14px;
+    transition: background-color var(--dur-2) linear;
   }
 
-  /* The backdrop fades in on its own layer so the bar's text never blurs. */
-  .nav::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: var(--control-base);
-    opacity: 0;
-    transition: opacity var(--dur-2) linear;
-  }
-
-  .nav.scrolled::before {
-    opacity: 1;
+  /* The blur has to sit on the bar itself. On a ::before it has no effect,
+     and the page's text shows through sharp behind the links. */
+  .nav.scrolled {
+    background-color: var(--control-base);
   }
 
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-    .nav::before {
-      background: var(--glass);
+    .nav.scrolled {
+      background-color: var(--glass);
       -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
     }
   }
 
   @media (prefers-reduced-transparency: reduce) {
-    .nav::before {
-      background: var(--control-base);
+    .nav.scrolled {
+      background-color: var(--control-base);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }

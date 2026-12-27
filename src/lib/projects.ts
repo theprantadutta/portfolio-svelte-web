@@ -198,7 +198,7 @@ export const projectStatus = (
       ? 'in progress'
       : 'planned'
 
-/** The projects that are really out there, for "N apps in production". */
+/** The projects that are really out there, for "N projects shipped". */
 export const liveProjectCount = (
   projects: Pick<ProjectDataAttributes, 'projectStatus'>[]
 ) => projects.filter((project) => projectStatus(project) === 'live').length

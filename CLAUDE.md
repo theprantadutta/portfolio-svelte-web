@@ -170,6 +170,13 @@ panel. Any other cover (most are still phone screenshots) is ignored there,
 and those projects keep the three-phone gallery. Uploading a 1024 × 500 cover
 is all it takes to switch a project.
 
+`/projects` shows the pinned project, then `home.selectedProjects` (slugs in
+`profile.ts`), then everything else grouped by kind; choosing a filter flattens
+it into one grid. `ProjectThumb.svelte` draws each card's picture: the feature
+graphic, else up to three phone screenshots, else the project's metric. A lone
+portrait screenshot counts as none, because the confidential projects upload a
+"screenshots unavailable" notice there.
+
 The home page's three project cards also need one. `home.featuredProjects` in
 `src/lib/data/profile.ts` lists them by slug, and a slug whose project has no
 feature graphic is skipped. Under them come the newest `home.latestPosts`
@@ -261,6 +268,11 @@ shared component classes (`.card`, `.btn`, `.pill`, `.chip`, `.field`,
 `.eyebrow`, `.h-page`). Components style themselves in scoped `<style>`
 blocks against those tokens. **The tokens are the only colours**: never add a
 literal colour that a token already covers.
+
+The landscape sits behind everything, so surfaces are translucent tokens:
+`--card-fill` for link cards (`.card.lift`), `--panel` for long text and forms
+(`.card.sheet`). Any other `.card` is only a rule across the top. The nav's
+blur must stay on `.nav` itself: on its `::before` it does not render.
 
 Tailwind runs as a **Vite plugin** (`@tailwindcss/vite`), not through PostCSS.
 There is no `postcss.config.js`; adding one will break `@import 'tailwindcss'`.

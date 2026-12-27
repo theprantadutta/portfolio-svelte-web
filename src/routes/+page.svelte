@@ -135,7 +135,7 @@
       </header>
       <ul class="writing" use:reveal={{ stagger: true }}>
         {#each data.latestPosts as post (post.slug)}
-          <li><PostCard {post} /></li>
+          <li><PostCard {post} stacked /></li>
         {/each}
       </ul>
     </section>

@@ -110,5 +110,5 @@ export const experiences: IExperience[] = [
  */
 export const indieDeveloper = {
   since: '2021',
-  downloads: '11k+',
+  downloads: '50k+',
 }

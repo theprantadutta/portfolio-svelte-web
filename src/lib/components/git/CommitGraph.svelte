@@ -60,9 +60,13 @@
   bind:this={card}
   class="card graph"
   data-state={phase}
-  style:--base="{delay}ms"
+  style:--base="{phase === 'play' ? 0 : delay}ms"
   aria-label="Career as a git log"
-  use:inview={{ enter: () => phase === 'armed' && (phase = 'play') }}
+  use:inview={{
+    enter: () => phase === 'armed' && (phase = 'play'),
+    // Starts just before it scrolls in, so the rows are never seen empty.
+    rootMargin: '0px 0px 15% 0px',
+  }}
 >
   <div class="legend">
     {#each LEGEND as item (item.lane)}
@@ -335,8 +339,8 @@
 
   /* --- Entrance (MOTION §2, step 8) -------------------------------------- */
   /* Each row's segment draws in turn, so the lanes read as one line drawing
-     downward over ~700ms; each dot pops as the line reaches it and each row
-     slides in 60ms after the last. */
+     downward over ~360ms; each dot pops as the line reaches it and each row
+     slides in 30ms after the last. */
 
   :global(html[data-js]:not([data-ready])) .graph .row .line,
   .graph[data-state='armed'] .row .line {
@@ -354,24 +358,20 @@
   }
 
   :global(html[data-ready]) .graph:not([data-state='armed']) .row .line {
-    animation: draw-down 117ms linear calc(var(--base) + var(--i) * 117ms) both;
+    animation: draw-down 60ms linear calc(var(--base) + var(--i) * 60ms) both;
   }
 
   :global(html[data-ready]) .graph:not([data-state='armed']) .row .node {
     animation: pop 300ms var(--ease-spring)
-      calc(var(--base) + var(--i) * 117ms + 58ms) both;
+      calc(var(--base) + var(--i) * 60ms + 30ms) both;
   }
 
   :global(html[data-ready])
     .graph:not([data-state='armed'])
     .row
     > :not(.lanes, .single) {
-    animation: row-in 400ms var(--ease-out) calc(var(--base) + var(--i) * 60ms)
+    animation: row-in 260ms var(--ease-out) calc(var(--base) + var(--i) * 30ms)
       both;
-  }
-
-  .graph[data-state='play'] {
-    --base: 0ms;
   }
 
   @keyframes row-in {

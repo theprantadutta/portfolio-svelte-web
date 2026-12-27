@@ -75,8 +75,10 @@
   })
 </script>
 
-<span class="tabular" bind:this={node}
-  ><span class="sr-only">{prefix}{format(value)}{suffix}</span><span
-    aria-hidden="true">{prefix}{format(shown ?? value)}{suffix}</span
-  ></span
->
+<span class="tabular" bind:this={node}>
+  <span class="sr-only">{prefix}{format(value)}{suffix}</span><span
+    aria-hidden="true"
+  >
+    {prefix}{format(shown ?? value)}{suffix}
+  </span>
+</span>

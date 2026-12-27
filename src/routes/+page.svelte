@@ -49,26 +49,31 @@
             class="live-dot"
             style:animation-delay="{80 + (status.length + place.length) * 18}ms"
           ></span>
-          <span class="typed"
-            ><span
+          <span class="typed">
+            <span
               class="type-on"
               style:--chars={status.length}
-              style:--d="80ms">{status}</span
-            ><span
+              style:--d="80ms"
+            >
+              {status}
+            </span><span
               class="type-on place"
               style:--chars={place.length}
-              style:--d="{80 + status.length * 18}ms">{place}</span
-            ></span
-          >
+              style:--d="{80 + status.length * 18}ms"
+            >
+              {place}
+            </span>
+          </span>
         </p>
       {/if}
 
       <h1 id="hero-title" class="headline">
-        <span class="line"><WordReveal text={home.headline} delay={160} /></span
-        >
-        <span class="line grad-text"
-          ><WordReveal text={accent} delay={360} /></span
-        >
+        <span class="line">
+          <WordReveal text={home.headline} delay={160} />
+        </span>
+        <span class="line grad-text">
+          <WordReveal text={accent} delay={360} />
+        </span>
       </h1>
 
       <p class="lead enter" style:--d="500ms">
@@ -168,9 +173,9 @@
 
   <!-- Phones get the two calls to action pinned to the bottom (M1). -->
   <div class="sticky-cta">
-    <a class="btn btn-primary" href="/contact"
-      >$ contact --now <span class="arrow">→</span></a
-    >
+    <a class="btn btn-primary" href="/contact">
+      $ contact --now <span class="arrow">→</span>
+    </a>
     <CvButton label="cv" />
   </div>
 </div>

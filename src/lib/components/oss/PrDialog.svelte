@@ -63,8 +63,9 @@
     <div class="sheet">
       <header class="head">
         <span class="repo"><span class="owner">{owner}/</span>{name}</span>
-        <span class="merge-badge"><span aria-hidden="true">⇄</span> merged</span
-        >
+        <span class="merge-badge">
+          <span aria-hidden="true">⇄</span> merged
+        </span>
         <button type="button" class="close" onclick={close} aria-label="Close">
           <X size={18} strokeWidth={1.75} />
         </button>
@@ -102,10 +103,9 @@
                       href={issue.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      >{issue.repo === pr.repo
-                        ? ''
-                        : issue.repo}#{issue.number}</a
                     >
+                      {issue.repo === pr.repo ? '' : issue.repo}#{issue.number}
+                    </a>
                   {/each}
                 </dd>
               </div>

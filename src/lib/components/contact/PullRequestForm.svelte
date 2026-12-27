@@ -192,8 +192,7 @@
           name="description"
           bind:value={description}
           placeholder="What are you building, what's the timeline, and where can I help?"
-          maxlength={LIMITS.description}
-        ></textarea>
+          maxlength={LIMITS.description}></textarea>
       </label>
 
       <fieldset class="labels">
@@ -218,14 +217,14 @@
 
       <!-- Honeypot: invisible to people, irresistible to form bots. -->
       <div class="hp" aria-hidden="true">
-        <label
-          >Website <input
+        <label>
+          Website <input
             name="website"
             tabindex="-1"
             autocomplete="off"
             bind:value={website}
-          /></label
-        >
+          />
+        </label>
       </div>
 
       <div class="footer">

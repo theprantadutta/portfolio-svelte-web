@@ -327,7 +327,7 @@ export const getAllReactionCounts = (options?: StrapiFetchOptions) =>
   memo('reactions', async () => {
     const counts = new Map<string, ReactionCounts>()
     let page = 1
-    let pageCount = 1
+    let pageCount: number
 
     try {
       do {

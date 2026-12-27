@@ -222,8 +222,9 @@
       <p class="empty">
         <span class="prompt">$ grep -ri "{trimmed}" ~/blog</span>
         grep: no matches.
-        <button type="button" class="reset" onclick={clear}>clear search</button
-        >
+        <button type="button" class="reset" onclick={clear}>
+          clear search
+        </button>
       </p>
     {/if}
   {:else if featured}
@@ -243,9 +244,9 @@
     {#if older.length}
       <section class="older defer" aria-labelledby="older-title">
         <h2 id="older-title" class="older-title">
-          $ git log --skip=5 <span class="count"
-            >· {older.length} older posts</span
-          >
+          $ git log --skip=5 <span class="count">
+            · {older.length} older posts
+          </span>
         </h2>
         <ul class="grid" use:reveal={{ stagger: true }}>
           {#each older as post (post.slug)}

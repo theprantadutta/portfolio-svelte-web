@@ -42,9 +42,9 @@
     {/if}
   </p>
   <div class="enter" style:--d="360ms">
-    <a class="btn btn-primary" href="/"
-      >$ git checkout main <span class="arrow">→</span></a
-    >
+    <a class="btn btn-primary" href="/">
+      $ git checkout main <span class="arrow">→</span>
+    </a>
   </div>
 </div>
 

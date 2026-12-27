@@ -65,16 +65,16 @@
             onclick={() => copyText(profile.email, 'email copied')}
             aria-label="Copy email address {profile.email}"
           >
-            <span class="glyph" aria-hidden="true"
-              ><BrandIcon name={social.id} /></span
-            >
+            <span class="glyph" aria-hidden="true">
+              <BrandIcon name={social.id} />
+            </span>
             <span class="who">
               <span class="name">{social.name}</span>
               <span class="handle">{social.handle}</span>
             </span>
-            <span class="go" aria-hidden="true"
-              ><Copy size={15} strokeWidth={1.75} /></span
-            >
+            <span class="go" aria-hidden="true">
+              <Copy size={15} strokeWidth={1.75} />
+            </span>
           </button>
         {:else}
           <a
@@ -84,9 +84,9 @@
             target="_blank"
             rel="noopener noreferrer me"
           >
-            <span class="glyph" aria-hidden="true"
-              ><BrandIcon name={social.id} /></span
-            >
+            <span class="glyph" aria-hidden="true">
+              <BrandIcon name={social.id} />
+            </span>
             <span class="who">
               <span class="name">{social.name}</span>
               <span class="handle">{social.handle}</span>
@@ -115,9 +115,9 @@
             email
           </button>
         {:else}
-          <a href={social.url} target="_blank" rel="noopener noreferrer me"
-            >{social.id}</a
-          >
+          <a href={social.url} target="_blank" rel="noopener noreferrer me">
+            {social.id}
+          </a>
         {/if}
       {/each}
     </nav>

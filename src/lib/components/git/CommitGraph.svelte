@@ -104,9 +104,9 @@
             {commit.message}
             <span class="meta-m">{commit.hash} · {commit.year}</span>
           </span>
-          <span class="tag" style:--pill={LANE_COLOR[commit.lane]}
-            >{commit.tag}</span
-          >
+          <span class="tag" style:--pill={LANE_COLOR[commit.lane]}>
+            {commit.tag}
+          </span>
           <span class="year">{commit.year}</span>
         </button>
 
@@ -128,9 +128,9 @@
                 </span>
               {/each}
             </span>
-            <span class="single" aria-hidden="true"
-              ><span class="line"></span></span
-            >
+            <span class="single" aria-hidden="true">
+              <span class="line"></span>
+            </span>
             <div class="detail-body">
               <p>{commit.detail}</p>
               <a href={commit.href} class="view">{commit.linkLabel} →</a>

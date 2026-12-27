@@ -361,9 +361,9 @@
     <div class="hints" aria-hidden="true">
       <span><span class="kbd">↑</span> <span class="kbd">↓</span> move</span>
       <span><span class="kbd">↵</span> open</span>
-      <span
-        ><span class="kbd">ctrl</span> <span class="kbd">k</span> toggle</span
-      >
+      <span>
+        <span class="kbd">ctrl</span> <span class="kbd">k</span> toggle
+      </span>
     </div>
   </div>
 {/if}

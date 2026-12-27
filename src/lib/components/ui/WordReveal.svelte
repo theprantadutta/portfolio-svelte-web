@@ -18,6 +18,6 @@
   reads as one sentence.
 -->
 <!-- eslint-disable-next-line svelte/no-useless-mustaches -- a literal space at the edge of a block would be trimmed -->
-{#each words as word, i (i)}{#if i > 0}{' '}{/if}<span class="word"
-    ><span style:--d="{delay + i * stagger}ms">{word}</span></span
-  >{/each}
+{#each words as word, i (i)}{#if i > 0}{' '}{/if}<span class="word">
+    <span style:--d="{delay + i * stagger}ms">{word}</span>
+  </span>{/each}
